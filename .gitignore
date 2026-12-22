@@ -136,3 +136,38 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Project build/export output (APKs, previews and versioned delivery folders)
+/output/
+
+# Local verification output: screenshots, reports, decoded resources and fixtures.
+# Keep the hand-written verification scripts in this directory under version control.
+/validation/*
+!/validation/*.py
+
+# Design delivery archives duplicate the original images and specifications.
+# Keep docs/design sources, PNG/SVG mockups and review documents.
+/docs/design/**/*.zip
+
+# Compiled local asset-decoding tool; tools/decode_astc.c is the source.
+/tools/decode_astc
+
+# Local assistant sessions and recordings
+/.workbuddy/
+/.run-isolation.json
+*.miora
+
+# Editor and language-tool caches
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS / Windows filesystem metadata
+.DS_Store
+._*
+.AppleDouble/
+.LSOverride
+Thumbs.db
+Desktop.ini
