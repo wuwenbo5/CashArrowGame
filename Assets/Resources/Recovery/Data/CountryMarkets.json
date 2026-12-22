@@ -1,0 +1,134 @@
+{
+  "markets": [
+    {
+      "country": "ID",
+      "unit": "Rp",
+      "grade": 20000
+    },
+    {
+      "country": "RU",
+      "unit": "₽",
+      "grade": 10
+    },
+    {
+      "country": "IN",
+      "unit": "₹",
+      "grade": 10
+    },
+    {
+      "country": "BR",
+      "unit": "R$",
+      "grade": 1
+    },
+    {
+      "country": "US",
+      "unit": "$",
+      "grade": 1
+    },
+    {
+      "country": "CA",
+      "unit": "$",
+      "grade": 1
+    },
+    {
+      "country": "AU",
+      "unit": "$",
+      "grade": 1
+    },
+    {
+      "country": "GB",
+      "unit": "£",
+      "grade": 1
+    },
+    {
+      "country": "ZA",
+      "unit": "R.",
+      "grade": 4
+    },
+    {
+      "country": "NG",
+      "unit": "₦",
+      "grade": 100
+    },
+    {
+      "country": "PH",
+      "unit": "₱",
+      "grade": 10
+    },
+    {
+      "country": "FR",
+      "unit": "€",
+      "grade": 1
+    },
+    {
+      "country": "DE",
+      "unit": "€",
+      "grade": 1
+    },
+    {
+      "country": "AR",
+      "unit": "ARS$",
+      "grade": 100
+    },
+    {
+      "country": "MX",
+      "unit": "Mex$",
+      "grade": 4
+    },
+    {
+      "country": "CO",
+      "unit": "Col$",
+      "grade": 400
+    },
+    {
+      "country": "KR",
+      "unit": "₩",
+      "grade": 400
+    },
+    {
+      "country": "JP",
+      "unit": "円",
+      "grade": 100
+    },
+    {
+      "country": "VN",
+      "unit": "₫",
+      "grade": 20000
+    },
+    {
+      "country": "MY",
+      "unit": "RM ",
+      "grade": 1
+    },
+    {
+      "country": "TR",
+      "unit": "₺",
+      "grade": 1
+    },
+    {
+      "country": "TH",
+      "unit": "฿",
+      "grade": 10
+    },
+    {
+      "country": "PK",
+      "unit": "Rs",
+      "grade": 10
+    },
+    {
+      "country": "BD",
+      "unit": "৳",
+      "grade": 10
+    },
+    {
+      "country": "EG",
+      "unit": "E£",
+      "grade": 4
+    },
+    {
+      "country": "KZ",
+      "unit": "₸",
+      "grade": 100
+    }
+  ]
+}

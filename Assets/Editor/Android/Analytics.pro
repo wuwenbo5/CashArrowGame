@@ -1,0 +1,5 @@
+-keep class local.arrowlogic.replica.AnalyticsBridge { public static *; }
+-keep class com.adjust.sdk.** { *; }
+-keep class com.reyun.solar.engine.** { *; }
+-keep class com.google.android.gms.ads.identifier.** { *; }
+-keep class com.android.installreferrer.** { *; }

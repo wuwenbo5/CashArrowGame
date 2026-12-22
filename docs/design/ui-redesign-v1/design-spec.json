@@ -1,0 +1,85 @@
+{
+  "direction": "Soft Play / Purple + Mint",
+  "palette": {
+    "bg": "#F6F5FB",
+    "ink": "#252044",
+    "sub": "#827D99",
+    "purple": "#7256DF",
+    "deep": "#453482",
+    "lav": "#EDE7FF",
+    "mint": "#BDF2D6",
+    "green": "#247C58",
+    "gold": "#FFD88C",
+    "line": "#E7E3F1",
+    "white": "#FFFFFF",
+    "red": "#D96C88"
+  },
+  "screens": [
+    {
+      "file": "01-game.png",
+      "name": "游戏主界面"
+    },
+    {
+      "file": "02-tasks.png",
+      "name": "任务中心"
+    },
+    {
+      "file": "03-settings.png",
+      "name": "设置弹窗"
+    },
+    {
+      "file": "04-settlement.png",
+      "name": "通关奖励"
+    },
+    {
+      "file": "05-withdraw.png",
+      "name": "提现页面"
+    },
+    {
+      "file": "06-fee.png",
+      "name": "平台费说明"
+    },
+    {
+      "file": "07-payment.png",
+      "name": "支付方式"
+    },
+    {
+      "file": "08-support.png",
+      "name": "客服反馈"
+    },
+    {
+      "file": "09-guide.png",
+      "name": "提现引导"
+    },
+    {
+      "file": "10-retention.png",
+      "name": "支付挽留"
+    },
+    {
+      "file": "11-submitted.png",
+      "name": "申请已提交"
+    },
+    {
+      "file": "12-task-reward.png",
+      "name": "任务奖励"
+    },
+    {
+      "file": "13-loading.png",
+      "name": "启动画面"
+    },
+    {
+      "file": "14-privacy.png",
+      "name": "首次协议"
+    },
+    {
+      "file": "15-failure.png",
+      "name": "关卡失败"
+    },
+    {
+      "file": "16-update.png",
+      "name": "更新提示"
+    }
+  ],
+  "implementation_modified": false,
+  "sample_values": "Balance, rewards, payment amount, level and version in mockups are illustrative."
+}

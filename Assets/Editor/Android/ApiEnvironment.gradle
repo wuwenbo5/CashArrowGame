@@ -1,0 +1,20 @@
+// Same debug/release environments as ArrowTrek/native/engine/android/app/build.gradle.
+def API_BASE_URL_TEST = 'https://tete.arrowsweep.win/api/'
+def API_BASE_URL_PRODUCTION = 'https://apap.arrowsweep.win/api/'
+
+android {
+    buildFeatures {
+        buildConfig true
+    }
+    buildTypes {
+        debug {
+            buildConfigField 'String', 'API_BASE_URL', "\"${API_BASE_URL_TEST}\""
+        }
+        release {
+            buildConfigField 'String', 'API_BASE_URL', "\"${API_BASE_URL_PRODUCTION}\""
+        }
+    }
+    defaultConfig {
+        consumerProguardFiles 'arrow-api-bridge.pro'
+    }
+}

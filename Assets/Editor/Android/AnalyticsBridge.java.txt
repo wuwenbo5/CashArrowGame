@@ -1,0 +1,172 @@
+package local.arrowlogic.replica;
+
+import android.app.Activity;
+import android.app.ActivityManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.StatFs;
+import android.provider.Settings;
+import android.util.Log;
+import com.unity3d.player.BuildConfig;
+import com.adjust.sdk.Adjust;
+import com.adjust.sdk.AdjustAttribution;
+import com.adjust.sdk.AdjustConfig;
+import com.adjust.sdk.LogLevel;
+import com.google.android.gms.ads.identifier.AdvertisingIdClient;
+import com.reyun.solar.engine.OnAttributionListener;
+import com.reyun.solar.engine.SolarEngineConfig;
+import com.reyun.solar.engine.SolarEngineManager;
+import org.json.JSONObject;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/** Unity JNI entry. Called only after the in-game privacy gate; no Application auto-init. */
+public final class AnalyticsBridge {
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final AtomicBoolean ADJUST_SCHEDULED = new AtomicBoolean();
+    private static final AtomicBoolean GAID_STARTED = new AtomicBoolean();
+    private static volatile Context context;
+    private static AttributionState attribution;
+    private static JSONObject basicInfo;
+    private static volatile boolean solarStarted, adjustInitialized, gaidSettled;
+    private static volatile String adid = "", gaid = "";
+    private static final String PREFS = "arrowreplica_attribution_" + (BuildConfig.DEBUG ? "debug" : "release");
+    private AnalyticsBridge() { }
+
+    private static synchronized void attach(Activity activity) {
+        if (context != null) return;
+        context = activity.getApplicationContext();
+        JSONObject saved = null;
+        try { saved = new JSONObject(context.getSharedPreferences(PREFS, 0).getString("fields", "{}")); } catch (Exception ignored) { }
+        attribution = new AttributionState(saved);
+        basicInfo = deviceInfo();
+        // Adjust 5.8.1's manifest lifecycle provider already caches resume/pause before init.
+        // Its SDK owns lifecycle delivery; do not also call onResume/onPause from Unity.
+
+    }
+
+    public static void begin(Activity activity) {
+        attach(activity);
+        MAIN.post(() -> {
+            warmGaid();
+            if (solarStarted) return;
+            solarStarted = true;
+            try {
+                SolarEngineManager manager = SolarEngineManager.getInstance();
+                manager.preInit(context, BuildConfig.SOLAR_APP_KEY);
+                SolarEngineConfig.Builder builder = new SolarEngineConfig.Builder()
+                    .enableAttribution(true).enableAnalytics(true).enableSeparatedAttribution(true).isGDPRArea(true);
+                if (BuildConfig.DEBUG) builder.logEnabled();
+                SolarEngineConfig config = builder.build();
+                OnAttributionListener listener = new OnAttributionListener() {
+                    public void onAttributionSuccess(JSONObject value) { accept(value, "solar"); }
+                    public void onAttributionFail(int code) { attribution.queried("solar"); warning("Solar attribution unavailable"); }
+                };
+                config.setUAAttributionListener(listener);
+                config.setREAttributionListener(listener);
+                manager.initialize(context, BuildConfig.SOLAR_APP_KEY, config, code -> {
+                    if (code != 0) { attribution.queried("solar"); warning("Solar initialization failed"); }
+                });
+            } catch (Exception | LinkageError error) { attribution.queried("solar"); warning("Solar initialization unavailable"); }
+        });
+    }
+
+    /** Config token is memory-only. Async confirmation lets the existing Unity retry runner finish. */
+    public static boolean initializeAdjust(Activity activity, String rawToken) {
+        attach(activity);
+        if (adjustInitialized) return true;
+        String token = rawToken == null ? "" : rawToken.trim();
+        if (!token.matches("[a-zA-Z0-9]{12}")) return false;
+        if (ADJUST_SCHEDULED.compareAndSet(false, true)) MAIN.post(() -> {
+            try {
+                if (adjustInitialized) return;
+                AdjustConfig config = new AdjustConfig(context, token, BuildConfig.DEBUG
+                    ? AdjustConfig.ENVIRONMENT_SANDBOX : AdjustConfig.ENVIRONMENT_PRODUCTION);
+                if (!config.isValid()) return;
+                config.setLogLevel(BuildConfig.DEBUG ? LogLevel.INFO : LogLevel.SUPPRESS);
+                // Must be registered before initSdk; the timeout query alone misses late first-install callbacks.
+                config.setOnAttributionChangedListener(AnalyticsBridge::onAdjustAttribution);
+                Adjust.initSdk(config);
+                adjustInitialized = true;
+                Adjust.getAdidWithTimeout(context, 2000, value -> adid = value == null ? "" : value);
+                Adjust.getAttributionWithTimeout(context, 2000, value -> {
+                    if (value == null) attribution.queried("adjust");
+                    else onAdjustAttribution(value);
+                });
+            } catch (Exception | LinkageError error) { warning("Adjust initialization unavailable"); }
+            finally { ADJUST_SCHEDULED.set(false); }
+        });
+        return adjustInitialized;
+    }
+
+    private static void onAdjustAttribution(AdjustAttribution value) {
+        if (value == null) return;
+        accept(new JSONObject(value.toMap()), "adjust");
+    }
+    private static void accept(JSONObject value, String sdk) {
+        synchronized (AnalyticsBridge.class) {
+            if (attribution.accept(value, sdk)) {
+                context.getSharedPreferences(PREFS, 0).edit().putString("fields", attribution.snapshot().toString()).apply();
+            }
+        }
+        // No raw payload, IDs or tokens in application logs; no HTTP from SDK callbacks.
+    }
+
+    private static void warmGaid() {
+        if (!GAID_STARTED.compareAndSet(false, true)) return;
+        Thread work = new Thread(() -> {
+            try {
+                AdvertisingIdClient.Info info = AdvertisingIdClient.getAdvertisingIdInfo(context);
+                String value = info.isLimitAdTrackingEnabled() ? "" : info.getId();
+                gaid = value == null || value.matches("0{8}-0{4}-0{4}-0{4}-0{12}") ? "" : value;
+            } catch (Exception | LinkageError ignored) { gaid = ""; }
+            finally { gaidSettled = true; }
+        }, "ArrowAnalyticsIds");
+        work.setDaemon(true); work.start();
+    }
+
+    public static String getAndroidId(Activity activity) {
+        try {
+            String value = Settings.Secure.getString(activity.getContentResolver(), Settings.Secure.ANDROID_ID);
+            return value == null ? "" : value;
+        } catch (Exception ignored) { return ""; }
+    }
+    public static String snapshot(Activity activity) {
+        attach(activity);
+        JSONObject out = attribution.snapshot();
+        try {
+            out.put("androidId", getAndroidId(activity)); out.put("androidImei", adid); out.put("adId", adid);
+            out.put("gaid", gaid); out.put("gaidSettled", gaidSettled); out.put("adjustInitialized", adjustInitialized);
+            String account = "";
+            if (solarStarted) {
+                try {
+                    SolarEngineManager manager = SolarEngineManager.getInstance(); account = manager.getDistinctId();
+                    if (account == null || account.isEmpty()) account = manager.getVisitorID();
+                } catch (Exception | LinkageError ignored) { }
+            }
+            out.put("accountId", account == null ? "" : account); out.put("extra", basicInfo);
+        } catch (Exception ignored) { }
+        return out.toString();
+    }
+    private static JSONObject deviceInfo() {
+        JSONObject out = new JSONObject();
+        try {
+            out.put("androidVersion", Build.VERSION.RELEASE); out.put("brand", Build.BRAND); out.put("model", Build.MODEL);
+            ActivityManager manager = (ActivityManager)context.getSystemService(Context.ACTIVITY_SERVICE);
+            if (manager != null) {
+                ActivityManager.MemoryInfo memory = new ActivityManager.MemoryInfo(); manager.getMemoryInfo(memory);
+                if (memory.totalMem > 0) out.put("RAM", gb(memory.totalMem));
+            }
+        } catch (Exception ignored) { }
+        try { out.put("ROM", gb(new StatFs(Environment.getDataDirectory().getAbsolutePath()).getTotalBytes())); } catch (Exception ignored) { }
+        return out;
+    }
+    private static String gb(long bytes) {
+        return BigDecimal.valueOf(bytes).divide(BigDecimal.valueOf(1024L * 1024 * 1024), 2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString() + "GB";
+    }
+    private static void warning(String message) { Log.w("ArrowAnalytics", message); }
+}

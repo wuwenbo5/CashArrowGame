@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Arrow Logic Replica — Unity WebGL</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #252331; }
+    body { display: flex; align-items: center; justify-content: center; }
+    #unity-container { position: relative; height: min(100vh, 177.77778vw); height: min(100dvh, 177.77778vw); aspect-ratio: 9 / 16; }
+    #unity-canvas { display: block; width: 100%; height: 100%; background: #f2f2f2; touch-action: none; }
+    #loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; font: 18px system-ui, sans-serif; color: #fff; background: #9b87ff; }
+    progress { width: 220px; accent-color: #fff; }
+    #error { position: absolute; inset: 0; display: none; place-content: center; padding: 24px; background: #252331; color: #fff; white-space: pre-wrap; font: 16px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <main id="unity-container">
+    <canvas id="unity-canvas" width="540" height="960" tabindex="0" aria-label="Arrow Logic game"></canvas>
+    <div id="loading"><span>Loading…</span><progress max="1" value="0"></progress></div>
+    <div id="error" role="alert"></div>
+  </main>
+  <script>
+    const canvas = document.getElementById('unity-canvas');
+    const loading = document.getElementById('loading');
+    const errorBox = document.getElementById('error');
+    function fail(error) { loading.style.display = 'none'; errorBox.style.display = 'grid'; errorBox.textContent = String(error); console.error(error); }
+    const script = document.createElement('script');
+    script.src = 'Build/{{{ LOADER_FILENAME }}}';
+    script.onerror = () => fail('Unable to load the game. Please reload.');
+    script.onload = () => createUnityInstance(canvas, {
+      dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+      frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+      codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: '{{{ COMPANY_NAME }}}',
+      productName: '{{{ PRODUCT_NAME }}}',
+      productVersion: '{{{ PRODUCT_VERSION }}}',
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, value => { loading.querySelector('progress').value = value; })
+    .then(instance => { window.unityInstance = instance; loading.style.display = 'none'; canvas.focus(); })
+    .catch(fail);
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

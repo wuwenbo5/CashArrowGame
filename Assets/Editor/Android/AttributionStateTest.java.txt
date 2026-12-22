@@ -1,0 +1,50 @@
+package local.arrowlogic.replica;
+
+import org.json.JSONObject;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class AttributionStateTest {
+    @Test public void solarFieldsAndNestedPlan() throws Exception {
+        AttributionState state = new AttributionState(null);
+        assertTrue(state.accept(new JSONObject("{\"channel_name\":\"Meta\",\"account_id\":\"solar-account\",\"custom_params\":\"{\\\"adplan_id\\\":\\\"plan-123\\\"}\"}"), "solar"));
+        assertEquals("Meta", state.snapshot().getString("mSource"));
+        assertEquals("solar-account", state.snapshot().getString("mAccountId"));
+        assertEquals("plan-123", state.snapshot().getString("mPlanId"));
+    }
+    @Test public void adjustReplacesWholeGroupAndDuplicatesDoNotChangeState() throws Exception {
+        AttributionState state = new AttributionState(null);
+        state.accept(new JSONObject("{\"channel_name\":\"A\",\"account_id\":\"old-account\",\"adplan_id\":\"old\"}"), "solar");
+        JSONObject adjust = new JSONObject("{\"network\":\"B\",\"campaign\":\"new\",\"account_id\":\"untrusted\"}");
+        assertTrue(state.accept(adjust, "adjust")); assertFalse(state.accept(adjust, "adjust"));
+        assertEquals("B", state.snapshot().getString("mSource")); assertEquals("", state.snapshot().getString("mAccountId"));
+        assertEquals("new", state.snapshot().getString("mPlanId")); assertTrue(state.snapshot().getBoolean("settled"));
+    }
+    @Test public void organicAndFailedCallbacksDoNotErasePaidGroup() throws Exception {
+        AttributionState state = new AttributionState(null);
+        state.accept(new JSONObject("{\"channel_name\":\"paid\",\"adplan_id\":\"123\"}"), "solar");
+        assertFalse(state.accept(new JSONObject("{\"network\":\"organic\"}"), "adjust"));
+        state.queried("adjust"); assertEquals("123", state.snapshot().getString("mPlanId"));
+        assertTrue(state.snapshot().getBoolean("settled"));
+    }
+    @Test public void encodedReferrerAndTopLevelPrecedence() throws Exception {
+        AttributionState state = new AttributionState(null);
+        state.accept(new JSONObject("{\"network\":\"Meta\",\"fbInstallReferrer\":\"%7B%22campaign_id%22%3A%22nested-id%22%7D\"}"), "adjust");
+        assertEquals("nested-id", state.snapshot().getString("mPlanId"));
+        state.accept(new JSONObject("{\"campaign_id\":\"top\",\"custom_params\":\"campaign_id=nested&account_id=a\"}"), "solar");
+        assertEquals("top", state.snapshot().getString("mPlanId"));
+    }
+    @Test public void launchCompletionIsNotPersistedAndLateCallbacksStillApply() throws Exception {
+        AttributionState state = new AttributionState(null); state.queried("adjust"); state.queried("solar");
+        assertTrue(state.snapshot().getBoolean("settled"));
+        assertTrue(state.accept(new JSONObject("{\"campaign\":\"late\"}"), "adjust"));
+        AttributionState next = new AttributionState(state.snapshot());
+        assertEquals("late", next.snapshot().getString("mPlanId")); assertFalse(next.snapshot().getBoolean("settled"));
+    }
+    @Test public void incompleteResultDoesNotDestroyKnownPlan() throws Exception {
+        AttributionState state = new AttributionState(null);
+        state.accept(new JSONObject("{\"channel_name\":\"A\",\"adplan_id\":\"123\"}"), "solar");
+        assertFalse(state.accept(new JSONObject("{\"network\":\"B\"}"), "adjust"));
+        assertEquals("A", state.snapshot().getString("mSource"));
+    }
+}

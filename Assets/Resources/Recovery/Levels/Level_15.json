@@ -1,0 +1,150 @@
+{
+  "GridXSize": 10,
+  "GridYSize": 8,
+  "Arrows": [
+    {
+      "Indices": [
+        77,
+        76,
+        75,
+        74,
+        73,
+        63,
+        62
+      ],
+      "ColorIndex": 0
+    },
+    {
+      "Indices": [
+        40,
+        50,
+        51,
+        61,
+        71,
+        72
+      ],
+      "ColorIndex": 1
+    },
+    {
+      "Indices": [
+        58,
+        68,
+        78,
+        79
+      ],
+      "ColorIndex": 2
+    },
+    {
+      "Indices": [
+        70,
+        60
+      ],
+      "ColorIndex": 3
+    },
+    {
+      "Indices": [
+        23,
+        33,
+        43,
+        44,
+        54,
+        64,
+        65,
+        66,
+        56,
+        46,
+        36,
+        26
+      ],
+      "ColorIndex": 4
+    },
+    {
+      "Indices": [
+        55,
+        45,
+        35,
+        25,
+        15,
+        16,
+        17,
+        27,
+        37,
+        47,
+        57,
+        67
+      ],
+      "ColorIndex": 5
+    },
+    {
+      "Indices": [
+        18,
+        28,
+        38,
+        48,
+        49,
+        59,
+        69
+      ],
+      "ColorIndex": 6
+    },
+    {
+      "Indices": [
+        53,
+        52,
+        42,
+        32,
+        22,
+        12
+      ],
+      "ColorIndex": 7
+    },
+    {
+      "Indices": [
+        30,
+        31,
+        41
+      ],
+      "ColorIndex": 8
+    },
+    {
+      "Indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        19,
+        29,
+        39
+      ],
+      "ColorIndex": 9
+    },
+    {
+      "Indices": [
+        34,
+        24,
+        14
+      ],
+      "ColorIndex": 10
+    },
+    {
+      "Indices": [
+        0,
+        10,
+        20,
+        21
+      ],
+      "ColorIndex": 11
+    },
+    {
+      "Indices": [
+        11,
+        1,
+        2,
+        3,
+        4
+      ],
+      "ColorIndex": 12
+    }
+  ]
+}

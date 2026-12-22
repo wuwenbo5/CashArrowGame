@@ -1,0 +1,20 @@
+// ArrowTrek SDK versions and AppKeys; debug and release must stay separate.
+dependencies {
+    implementation('com.reyun.solar.engine.oversea:solar-engine-core:1.3.5') {
+        exclude group: 'com.huawei.hms', module: 'ads-identifier'
+        exclude group: 'com.hihonor.mcs', module: 'ads-identifier'
+    }
+    implementation 'com.adjust.sdk:adjust-android:5.8.1'
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
+android {
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug { buildConfigField 'String', 'SOLAR_APP_KEY', '"099b32c3a4034164"' }
+        release { buildConfigField 'String', 'SOLAR_APP_KEY', '"d5e1f0ed0a38f3a4"' }
+    }
+    defaultConfig { consumerProguardFiles 'arrow-analytics.pro' }
+}

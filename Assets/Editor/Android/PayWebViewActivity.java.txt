@@ -1,0 +1,708 @@
+package local.arrowlogic.replica;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.util.Log;
+import com.unity3d.player.UnityPlayer;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceError;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+
+
+
+import java.util.Locale;
+
+/**
+ * 应用内支付收银台（Android 原生 WebView）。
+ *
+ * 后端下单接口（3-2）返回 `checkoutUrl` 后，由 `CocosBridge.openPayWebView()` 拉起本页面，
+ * 在应用内加载三方收银台，不再跳系统浏览器。支付状态靠**页面重定向的 URL** 判断：
+ * <pre>
+ * 支付成功：ArrowTrek://com.game.arrowtrek/pay/success
+ * 支付取消：ArrowTrek://com.game.arrowtrek/pay/cancel
+ * </pre>
+ * 命中这两种地址之一时立刻拦截（不再真正去「打开」这个 scheme），把结果通过
+ * `JsbBridge.sendToScript("pay_result", "success" | "cancel")` 回传给 JS 并关闭本页。
+ *
+ * 用户按返回键 / 点左上角关闭，按 cancel 回传，游戏层返回 CashWait 后展示挽留弹窗。
+ *
+ * <h3>Google Pay 的外部兜底</h3>
+ * Google Pay 的网页收银台依赖 Payment Request API，而 WebView 只有较新的版本
+ * （系统 WebView 137+ / Play 服务 25.18.30+）才支持。低于这个版本时应用内 WebView 里
+ * Google Pay 必然渲染失败（OR_BIBED_15），所以 {@link #start(Context, String, String, String)}
+ * 会在这种情况下改用系统 Chrome 打开同一个 `checkoutUrl`：
+ * <ul>
+ *   <li>Chrome 里付款完成后，`ArrowTrek://.../pay/success` 由系统按 intent-filter 拉起本应用
+ *       （{@code AndroidManifest} 里 AppActivity 的 VIEW 过滤器）；</li>
+ *   <li>{@link #handlePayDeepLink(Intent)} 解析深链、{@link #onHostResume()} 兜底判取消，
+ *       最终仍然只走同一个 `pay_result` 事件，JS 侧不需要区分是哪种收银台。</li>
+ * </ul>
+ *
+ * 与 JS 的约定见 assets/Script/HWL_Tool/HWL_PayWeb.ts（事件名、取值必须一一对应）。
+ */
+public class PayWebViewActivity extends Activity {
+
+    private static final String TAG = "PayWebView";
+
+    public static final String EXTRA_URL = "extra_url";
+    public static final String EXTRA_TITLE = "extra_title";
+    /** 支付方式（card / gpay / paypal），只用于决定走应用内 WebView 还是外部 Chrome */
+    public static final String EXTRA_PAY_TYPE = "extra_pay_type";
+
+    /** 支付结果回传 JS 的事件名（与 HWL_PayWeb.ts 的 BRIDGE_EVENT 一致） */
+    public static final String EVENT_PAY_RESULT = "pay_result";
+    /** 收银台实际打开后通知游戏层，统一通过 /track/page-exposure 上报。 */
+    private static final String EVENT_PAY_PAGE_OPENED = "pay_page_opened";
+    public static final String RESULT_SUCCESS = "success";
+    public static final String RESULT_CANCEL = "cancel";
+
+    /** 支付结果重定向的 scheme / path（scheme 大小写不敏感） */
+    private static final String PAY_SCHEME = "arrowtrek";
+    private static final String PATH_SUCCESS = "pay/success";
+    private static final String PATH_CANCEL = "pay/cancel";
+
+    private static final int PAY_UNKNOWN = 0;
+    private static final int PAY_OK = 1;
+    private static final int PAY_CANCELLED = 2;
+    private static final int PAY_FAILED = 3;
+
+    /** WebView 里追加的 UA 尾巴，方便收银台侧区分来源（不影响正常渲染） */
+    private static final String UA_SUFFIX = "ArrowTrekAndroid";
+
+    /**
+     * Google Pay 要求：用自定义 UA 时必须在 UA 里带上这个标记，否则网页端会判定
+     * 「不受支持的 WebView」并拒绝渲染。见 Google Pay 文档《使用 Android WebView》。
+     */
+    private static final String GOOGLE_PAY_UA_TOKEN = "GOOGLE_PAY_SUPPORTED";
+
+    /** 外部收银台（Chrome）候选项，按优先级试；都拉不起来才落到「任意浏览器」 */
+    private static final String[] BROWSER_PACKAGES = {
+            "com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.android.browser",
+    };
+
+    /**
+     * 从外部浏览器回来后的观察时长：这么久之内没收到 `ArrowTrek://` 深链，就认为用户
+     * 放弃了支付。深链是在 onNewIntent 里同步拿到的，两者不会同时命中。
+     */
+    private static final long EXTERNAL_CANCEL_DELAY_MS = 800L;
+
+    private WebView webView;
+    private ProgressBar progressBar;
+
+    /** 结果只回传一次：多处（重定向 / 返回键 / onDestroy）都会触发 */
+    private boolean delivered = false;
+
+    // 原生返回回调
+    private OnBackInvokedCallback backInvokedCallback = null;
+
+    // ---------------------------------------------------------------- 外部浏览器状态（静态：跨 Activity 生命周期）
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+
+    /** true 表示当前这笔支付在系统浏览器里，等待深链回跳 */
+    private static volatile boolean sExternalPending = false;
+
+    /** 回跳观察任务（重复调用 onHostResume 时替换掉旧的） */
+    private static Runnable sExternalWatch = null;
+
+    /**
+     * 打开收银台。url 为空时直接返回，不弹空白页。
+     * Context 不是 Activity 时（Application）自动带 NEW_TASK。
+     */
+    public static void start(Context context, String url, String title) {
+        start(context, url, title, null);
+    }
+
+    /**
+     * 打开收银台（带支付方式）。
+     *
+     * Google Pay 且当前 WebView 不支持 Payment Request 时，改用系统 Chrome 打开 ——
+     * 这时不创建本 Activity，结果通过 `ArrowTrek://` 深链回到 {@link AppActivity}。
+     *
+     * @param payType card / gpay / paypal，可为 null（视为非 gpay）
+     */
+    public static void start(Context context, String url, String title, String payType) {
+        if (context == null || TextUtils.isEmpty(url)) {
+            Log.w(TAG, "start 参数为空，忽略");
+            return;
+        }
+        if (isGooglePay(payType) && !supportsInAppPaymentRequest()) {
+            if (openExternalCheckout(context, url)) {
+                Log.i(TAG, "当前 WebView 不支持 Google Pay，已改用系统浏览器打开收银台");
+                return;
+            }
+            Log.w(TAG, "没有可用浏览器，退回应用内 WebView（Google Pay 可能失败）");
+        }
+        Intent intent = new Intent(context, PayWebViewActivity.class);
+        intent.putExtra(EXTRA_URL, url);
+        intent.putExtra(EXTRA_TITLE, title);
+        intent.putExtra(EXTRA_PAY_TYPE, payType);
+        if (!(context instanceof Activity)) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        }
+        context.startActivity(intent);
+    }
+
+    // ------------------------------------------------------------------ 外部收银台与深链
+
+    /** 是否选了 Google Pay（`payType` 允许为空） */
+    private static boolean isGooglePay(String payType) {
+        return payType != null && "gpay".equalsIgnoreCase(payType.trim());
+    }
+
+    /**
+     * 当前设备的 WebView 能否用 Payment Request API（Google Pay 在 WebView 里的前提）。
+     * androidx.webkit 缺失、或系统 WebView 版本太低都会返回 false。
+     */
+    private static boolean supportsInAppPaymentRequest() {
+        try {
+            // androidx.webkit 1.14 added PAYMENT_REQUEST; Unity 2022.3's AGP 7.4.2 cannot consume
+            // the 1.14 AAR (it demands AGP 8.1.1), so the feature probe is reflective. On older
+            // webkit versions this returns false and Google Pay falls back to Chrome, like ArrowTrek.
+            Class<?> feature = Class.forName("androidx.webkit.WebViewFeature");
+            Object key = feature.getField("PAYMENT_REQUEST").get(null);
+            Object supported = feature.getMethod("isFeatureSupported", String.class).invoke(null, key);
+            return Boolean.TRUE.equals(supported);
+        } catch (Throwable t) {
+            Log.w(TAG, "无法判断 Payment Request 能力（androidx.webkit 不可用？）", t);
+            return false;
+        }
+    }
+
+    /**
+     * 用系统浏览器打开收银台（Google Pay 兜底）。
+     * 优先 Chrome，其次其它常见浏览器，最后交给系统默认浏览器。
+     *
+     * @return true 表示已成功拉起浏览器（结果将通过深链回来）
+     */
+    private static boolean openExternalCheckout(Context context, String url) {
+        Uri uri = Uri.parse(url);
+        for (String pkg : BROWSER_PACKAGES) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                intent.setPackage(pkg);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+                markExternalPending();
+                Log.i(TAG, "已用 " + pkg + " 打开收银台: " + url);
+                return true;
+            } catch (Throwable ignore) {
+                // 该浏览器没装 / 被禁用，试下一个
+            }
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(intent);
+            markExternalPending();
+            Log.i(TAG, "已用系统默认浏览器打开收银台: " + url);
+            return true;
+        } catch (Throwable t) {
+            Log.e(TAG, "拉起浏览器失败", t);
+            return false;
+        }
+    }
+
+    private static void markExternalPending() {
+        clearExternalPending();
+        sExternalPending = true;
+        notifyPayPageOpened();
+    }
+
+    private static void notifyPayPageOpened() {
+        try {
+            UnityPlayer.UnitySendMessage("GameApp", "OnAndroidPayPageOpened", "");
+        } catch (Throwable t) {
+            Log.e(TAG, "回传支付页曝光失败", t);
+        }
+    }
+
+    /**
+     * 主 Activity 收到新的 Intent 时调用：识别支付结果深链。
+     *
+     * @return true 表示这条 Intent 是支付回跳，已被消费
+     */
+    public static boolean handlePayDeepLink(Intent intent) {
+        if (intent == null) {
+            return false;
+        }
+        Uri data = intent.getData();
+        if (data == null) {
+            return false;
+        }
+        int result = parsePayResult(data.toString());
+        if (result == PAY_UNKNOWN) {
+            return false;
+        }
+        Log.i(TAG, "深链收到支付结果: " + data);
+        clearExternalPending();
+        deliverPayResult(result);
+        return true;
+    }
+
+    /**
+     * 主 Activity 每次 onResume 时调用。
+     *
+     * 只在「支付被交给外部浏览器」时才起作用：从这个浏览器返回后若一直没有深链，
+     * 说明用户没付款就退出了 —— 按取消回传，避免 JS 侧永远等不到结果。
+     * 深链先到（onNewIntent 早于 onResume），这里就不会触发。
+     */
+    public static void onHostResume() {
+        if (!sExternalPending) {
+            return;
+        }
+        if (sExternalWatch != null) {
+            MAIN_HANDLER.removeCallbacks(sExternalWatch);
+        }
+        sExternalWatch = () -> {
+            sExternalWatch = null;
+            if (!sExternalPending) {
+                return;
+            }
+            Log.i(TAG, "从浏览器返回但没收到支付深链，按取消处理");
+            sExternalPending = false;
+            deliverPayResult(false);
+        };
+        MAIN_HANDLER.postDelayed(sExternalWatch, EXTERNAL_CANCEL_DELAY_MS);
+    }
+
+    private static void clearExternalPending() {
+        sExternalPending = false;
+        if (sExternalWatch != null) {
+            MAIN_HANDLER.removeCallbacks(sExternalWatch);
+            sExternalWatch = null;
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        String url = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_URL);
+        String title = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_TITLE);
+        if (TextUtils.isEmpty(url)) {
+            Log.e(TAG, "checkoutUrl 为空，直接结束");
+            deliverResult(false);
+            return;
+        }
+        Log.i(TAG, "加载收银台: " + url);
+
+        buildLayout(TextUtils.isEmpty(title) ? "Payment" : title);
+        initWebView();
+        notifyPayPageOpened();
+        webView.loadUrl(url);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            backInvokedCallback = this::requestExit;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backInvokedCallback);
+        }
+
+    }
+
+    // ------------------------------------------------------------------ UI
+
+    private void buildLayout(String title) {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.WHITE);
+
+        // 顶栏：关闭按钮 + 标题
+        LinearLayout bar = new LinearLayout(this);
+        String language = Locale.getDefault().getLanguage();
+        boolean rtl = "ar".equals(language) || "ur".equals(language);
+        // 只镜像应用自有顶栏，第三方收银台的网页方向由其页面自行控制。
+        bar.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackgroundColor(0xFFF6F6F6);
+        bar.setPadding(dp(6), 0, dp(12), 0);
+
+        TextView close = new TextView(this);
+        close.setText("\u2715"); // ✕
+        close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        close.setTextColor(0xFF333333);
+        close.setGravity(Gravity.CENTER);
+        close.setContentDescription("Close payment");
+        close.setOnClickListener(new View.OnClickListener() {
+            private long acceptedAt = -1000;
+            @Override public void onClick(View v) {
+                long now = android.os.SystemClock.elapsedRealtime();
+                if (now - acceptedAt < 1000) return;
+                acceptedAt = now;
+                requestExit();
+            }
+        });
+        bar.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
+
+        TextView tvTitle = new TextView(this);
+        tvTitle.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        tvTitle.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        tvTitle.setText(title);
+        tvTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        tvTitle.setTextColor(0xFF333333);
+        tvTitle.setSingleLine(true);
+        tvTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams titleLp =
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        bar.addView(tvTitle, titleLp);
+
+        root.addView(bar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
+
+        // 加载进度条（发丝线，不占位）
+        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        progressBar.setProgress(0);
+        root.addView(progressBar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(2)));
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.WHITE);
+        root.addView(webView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        setContentView(root);
+
+    }
+
+    private void initWebView() {
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        // 收银台普遍依赖 localStorage / sessionStorage 保存会话
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setLoadsImagesAutomatically(true);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
+        // 有些收银台用 window.open 拉起 3DS 页；不新开窗口、直接在同一个 WebView 里跳，
+        // 这样重定向地址仍然经过我们的 shouldOverrideUrlLoading
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setSupportMultipleWindows(false);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            // 支付页常把静态资源放在 http 上，混用内容要放行，否则页面白屏
+            settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+            CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
+        }
+        CookieManager.getInstance().setAcceptCookie(true);
+
+        // Google Pay 在 WebView 内的支付面板由 Payment Request API 拉起，WebView 默认把
+        // 这个 API 关掉了 —— 不开就会显示「由于此应用使用了 WebView，Google Pay 无法正常加载」
+        // （错误码 OR_BIBED_15）。必须在 loadUrl 之前打开。
+        enablePaymentRequest(settings);
+
+        // UA 末尾带上 Google Pay 要求的标记 + 自家标识
+        settings.setUserAgentString(settings.getUserAgentString()
+                + " " + GOOGLE_PAY_UA_TOKEN
+                + " " + UA_SUFFIX);
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                if (progressBar == null) {
+                    return;
+                }
+                progressBar.setProgress(newProgress);
+                progressBar.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
+            }
+        });
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                super.onReceivedError(view, request, error);
+                // 图片/脚本等子资源错误不结束支付；仅收银台主页面加载失败回传 fail。
+                if (request != null && request.isForMainFrame() && request.getUrl() != null) {
+                    String scheme = request.getUrl().getScheme();
+                    if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) deliverResult(PAY_FAILED);
+                }
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleNavigation(url);
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
+                        && request != null && request.getUrl() != null) {
+                    return handleNavigation(request.getUrl().toString());
+                }
+                return false;
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                super.onPageStarted(view, url, favicon);
+                // 兜底：个别重定向不经过 shouldOverrideUrlLoading（例如服务端 302 直接落到自定义 scheme）
+                checkResultUrl(url);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                // 兜底同上：有的收银台把结果地址写成 history 状态，只在页面结束时才能看到
+                checkResultUrl(url);
+            }
+        });
+    }
+
+    /**
+     * 打开 WebView 的 Payment Request API。
+     *
+     * Google Pay 的网页收银台用 Payment Request 唤起支付面板，而 WebView **默认禁用**这个 API。
+     * 依赖条件：androidx.webkit 1.14.0+、系统 WebView（Chrome）137+、Google Play 服务 25.18.30+。
+     * 老设备上 isFeatureSupported 返回 false，这里只打日志不抛异常 —— 收银台里的银行卡 /
+     * PayPal 仍然要能用，不能因为一个可选能力把整个支付页拖垮。
+     */
+    private void enablePaymentRequest(WebSettings settings) {
+        try {
+            // Reflective the same callback ArrowTrek uses. androidx.webkit:webkit:1.13.0 is the
+            // newest AAR that AGP 7.4.2 accepts; if the runtime webkit has the 1.14 API it is used.
+            Class<?> compat = Class.forName("androidx.webkit.WebSettingsCompat");
+            java.lang.reflect.Method m = compat.getMethod("setPaymentRequestEnabled", WebSettings.class, boolean.class);
+            m.invoke(null, settings, true);
+            Log.i(TAG, "已启用 WebView Payment Request，Google Pay 可用");
+        } catch (Throwable t) {
+            // androidx.webkit 缺失、或厂商 ROM 改过 WebView 都可能在这里抛
+            Log.w(TAG, "启用 Payment Request 失败，Google Pay 可能不可用", t);
+        }
+    }
+
+    private int dp(float value) {
+        return (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics());
+    }
+
+    // ------------------------------------------------------------------ 跳转 / 结果判定
+
+    /**
+     * 拦截 WebView 内的跳转。
+     * @return true 表示本次跳转已被本页消费（不交给 WebView 加载）
+     */
+    private boolean handleNavigation(String url) {
+        if (TextUtils.isEmpty(url)) {
+            return false;
+        }
+        int result = parsePayResult(url);
+        if (result != PAY_UNKNOWN) {
+            Log.i(TAG, "命中支付结果重定向: " + url);
+            deliverResult(result);
+            return true;
+        }
+
+        Uri uri = Uri.parse(url);
+        String scheme = uri.getScheme();
+        if (scheme == null) {
+            return false;
+        }
+        String lower = scheme.toLowerCase(Locale.ROOT);
+        // 普通网页继续在 WebView 内加载
+        if ("http".equals(lower) || "https".equals(lower)
+                || "about".equals(lower) || "data".equals(lower) || "javascript".equals(lower)) {
+            return false;
+        }
+        // 自家的 scheme 但路径不认识：拦下，别交给系统去「打开」
+        if (PAY_SCHEME.equals(lower)) {
+            Log.w(TAG, "未识别的自有 scheme，已忽略: " + url);
+            return true;
+        }
+        // 其它三方 scheme（支付宝 / PayPal / intent:// / market:// / tel: 等）交给系统处理
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Exception e) {
+            Log.w(TAG, "外部 scheme 无应用可处理: " + url, e);
+        }
+        return true;
+    }
+
+    /** onPageStarted / onPageFinished 的兜底判定 */
+    private void checkResultUrl(String url) {
+        if (delivered || TextUtils.isEmpty(url)) {
+            return;
+        }
+        int result = parsePayResult(url);
+        if (result != PAY_UNKNOWN) {
+            Log.i(TAG, "命中支付结果地址（页面回调）: " + url);
+            deliverResult(result);
+        }
+    }
+
+    /**
+     * 解析重定向地址里的支付结果。
+     *
+     * 只认 scheme + path，**不校验 host**：不同渠道下发的地址 host 可能带参/大写差异，
+     * 但 path 一定是 /pay/success 或 /pay/cancel。全大写再比，避免出现 `ArrowTrek://` 大小写不一致。
+     *
+     * @return PAY_OK / PAY_CANCELLED / PAY_UNKNOWN
+     */
+    private static int parsePayResult(String url) {
+        if (TextUtils.isEmpty(url)) {
+            return PAY_UNKNOWN;
+        }
+        Uri uri;
+        try {
+            uri = Uri.parse(url);
+        } catch (Exception e) {
+            return PAY_UNKNOWN;
+        }
+        String scheme = uri.getScheme();
+        if (scheme == null || !PAY_SCHEME.equalsIgnoreCase(scheme)) {
+            return PAY_UNKNOWN;
+        }
+        String path = uri.getPath();
+        String lowerPath = path == null ? "" : path.toLowerCase(Locale.ROOT);
+        if (lowerPath.contains(PATH_SUCCESS)) {
+            return PAY_OK;
+        }
+        if (lowerPath.contains("pay/fail") || lowerPath.contains("pay/error")) return PAY_FAILED;
+        if (lowerPath.contains(PATH_CANCEL)) {
+            return PAY_CANCELLED;
+        }
+        // path 解析不出来时（极少数写成 arrowtrek://pay/success）退一步看整串
+        String lowerUrl = url.toLowerCase(Locale.ROOT);
+        if (lowerUrl.contains(PATH_SUCCESS)) {
+            return PAY_OK;
+        }
+        if (lowerUrl.contains("pay/fail") || lowerUrl.contains("pay/error")) return PAY_FAILED;
+        if (lowerUrl.contains(PATH_CANCEL)) {
+            return PAY_CANCELLED;
+        }
+        return PAY_UNKNOWN;
+    }
+
+    // ------------------------------------------------------------------ 结果回传与生命周期
+
+    /**
+     * 把支付结果回传给 JS 并关闭本页。多次调用只生效一次。
+     * @param success true = 支付成功，false = 取消 / 放弃
+     */
+    private void deliverResult(boolean success) {
+        deliverResult(success ? PAY_OK : PAY_CANCELLED);
+    }
+
+    private void deliverResult(int result) {
+        if (delivered) {
+            return;
+        }
+        delivered = true;
+        deliverPayResult(result);
+        if (!isFinishing()) {
+            finish();
+        }
+    }
+
+    /**
+     * 只做「回传 JS」，不动 Activity：应用内 WebView 与外部浏览器深链两条链路共用，
+     * 保证 JS 侧收到的永远只有 `pay_result` 一个事件。
+     */
+    private static void deliverPayResult(boolean success) {
+        deliverPayResult(success ? PAY_OK : PAY_CANCELLED);
+    }
+
+    private static void deliverPayResult(int result) {
+        final String value = result == PAY_OK ? RESULT_SUCCESS : result == PAY_FAILED ? "fail" : RESULT_CANCEL;
+        Log.i(TAG, "回传支付结果: " + value);
+        try {
+            // 内部会 performFunctionInCocosThread，任何线程调用都安全
+            UnityPlayer.UnitySendMessage("GameApp", "OnAndroidPayResult", value);
+        } catch (Throwable t) {
+            Log.e(TAG, "sendToScript 失败", t);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        requestExit();
+    }
+
+    /** 先关闭原生收银台；CashWait 收到取消结果后在游戏层展示挽留。 */
+    private void requestExit() {
+        if (!delivered && !isFinishing() && !isDestroyed()) deliverResult(false);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.onResume();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        // 保留 Cookie 会话，避免返回时收银台登录态丢失
+        CookieManager.getInstance().flush();
+        if (webView != null) {
+            webView.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backInvokedCallback != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backInvokedCallback);
+        }
+
+        // 没拿到重定向就被销毁（被系统回收 / 异常退出）：按取消兜底，别让 JS 永远挂着
+        if (!delivered) {
+            deliverResult(false);
+        }
+
+        destroyWebView();
+        super.onDestroy();
+    }
+
+    private void destroyWebView() {
+        if (webView == null) {
+            return;
+        }
+        try {
+            if (webView.getParent() instanceof ViewGroup) {
+                ((ViewGroup) webView.getParent()).removeView(webView);
+            }
+            webView.stopLoading();
+            webView.setWebChromeClient(null);
+            webView.setWebViewClient(null);
+            webView.loadUrl("about:blank");
+            webView.removeAllViews();
+            webView.destroy();
+        } catch (Throwable t) {
+            Log.w(TAG, "destroy webview failed", t);
+        } finally {
+            webView = null;
+        }
+    }
+}

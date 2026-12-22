@@ -1,0 +1,21 @@
+package local.arrowlogic.replica;
+
+import com.unity3d.player.BuildConfig;
+import java.util.Locale;
+
+/** API environment belongs to the Gradle build type, matching ArrowTrek's CocosBridge. */
+public final class ApiBridge {
+    private ApiBridge() { }
+
+    public static String getApiBaseUrl() {
+        return BuildConfig.API_BASE_URL;
+    }
+    public static boolean isDebugPackage() {
+        return BuildConfig.DEBUG;
+    }
+
+    /** Only the preferred system Locale is used, matching ArrowTrek's country selection. */
+    public static String getDeviceLocale() {
+        return Locale.getDefault().toLanguageTag();
+    }
+}

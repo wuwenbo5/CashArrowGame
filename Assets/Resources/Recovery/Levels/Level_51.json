@@ -1,0 +1,335 @@
+{
+  "GridXSize": 12,
+  "GridYSize": 12,
+  "Arrows": [
+    {
+      "Indices": [
+        132,
+        133,
+        121,
+        122,
+        123
+      ],
+      "ColorIndex": 0
+    },
+    {
+      "Indices": [
+        134,
+        135,
+        136,
+        124
+      ],
+      "ColorIndex": 1
+    },
+    {
+      "Indices": [
+        139,
+        138,
+        137,
+        125
+      ],
+      "ColorIndex": 2
+    },
+    {
+      "Indices": [
+        131,
+        143,
+        142,
+        141,
+        129
+      ],
+      "ColorIndex": 3
+    },
+    {
+      "Indices": [
+        140,
+        128,
+        127
+      ],
+      "ColorIndex": 4
+    },
+    {
+      "Indices": [
+        120,
+        108,
+        96,
+        84,
+        72,
+        60
+      ],
+      "ColorIndex": 5
+    },
+    {
+      "Indices": [
+        126,
+        114,
+        113,
+        101
+      ],
+      "ColorIndex": 6
+    },
+    {
+      "Indices": [
+        130,
+        118,
+        117,
+        116,
+        115
+      ],
+      "ColorIndex": 7
+    },
+    {
+      "Indices": [
+        98,
+        110,
+        111,
+        112,
+        100
+      ],
+      "ColorIndex": 8
+    },
+    {
+      "Indices": [
+        109,
+        97,
+        85,
+        86
+      ],
+      "ColorIndex": 9
+    },
+    {
+      "Indices": [
+        107,
+        119
+      ],
+      "ColorIndex": 10
+    },
+    {
+      "Indices": [
+        104,
+        103
+      ],
+      "ColorIndex": 11
+    },
+    {
+      "Indices": [
+        106,
+        105
+      ],
+      "ColorIndex": 12
+    },
+    {
+      "Indices": [
+        99,
+        87,
+        88,
+        76
+      ],
+      "ColorIndex": 13
+    },
+    {
+      "Indices": [
+        102,
+        90,
+        89,
+        77
+      ],
+      "ColorIndex": 14
+    },
+    {
+      "Indices": [
+        94,
+        93,
+        92,
+        80,
+        68,
+        69
+      ],
+      "ColorIndex": 15
+    },
+    {
+      "Indices": [
+        83,
+        95
+      ],
+      "ColorIndex": 16
+    },
+    {
+      "Indices": [
+        91,
+        79,
+        78,
+        66,
+        65
+      ],
+      "ColorIndex": 17
+    },
+    {
+      "Indices": [
+        38,
+        50,
+        62,
+        74
+      ],
+      "ColorIndex": 18
+    },
+    {
+      "Indices": [
+        71,
+        70,
+        82,
+        81
+      ],
+      "ColorIndex": 19
+    },
+    {
+      "Indices": [
+        73,
+        61,
+        49,
+        48
+      ],
+      "ColorIndex": 20
+    },
+    {
+      "Indices": [
+        75,
+        63
+      ],
+      "ColorIndex": 21
+    },
+    {
+      "Indices": [
+        57,
+        56,
+        55,
+        67
+      ],
+      "ColorIndex": 22
+    },
+    {
+      "Indices": [
+        64,
+        52,
+        51
+      ],
+      "ColorIndex": 23
+    },
+    {
+      "Indices": [
+        59,
+        58,
+        46,
+        45
+      ],
+      "ColorIndex": 24
+    },
+    {
+      "Indices": [
+        31,
+        43,
+        42,
+        54,
+        53
+      ],
+      "ColorIndex": 25
+    },
+    {
+      "Indices": [
+        29,
+        41,
+        40
+      ],
+      "ColorIndex": 26
+    },
+    {
+      "Indices": [
+        24,
+        36
+      ],
+      "ColorIndex": 27
+    },
+    {
+      "Indices": [
+        0,
+        12,
+        13,
+        25,
+        37
+      ],
+      "ColorIndex": 28
+    },
+    {
+      "Indices": [
+        4,
+        16,
+        28,
+        27,
+        39
+      ],
+      "ColorIndex": 29
+    },
+    {
+      "Indices": [
+        21,
+        33,
+        32,
+        44
+      ],
+      "ColorIndex": 30
+    },
+    {
+      "Indices": [
+        23,
+        22,
+        34,
+        35,
+        47
+      ],
+      "ColorIndex": 31
+    },
+    {
+      "Indices": [
+        1,
+        2,
+        14,
+        26
+      ],
+      "ColorIndex": 32
+    },
+    {
+      "Indices": [
+        7,
+        6,
+        5,
+        17,
+        18,
+        30
+      ],
+      "ColorIndex": 33
+    },
+    {
+      "Indices": [
+        3,
+        15
+      ],
+      "ColorIndex": 34
+    },
+    {
+      "Indices": [
+        8,
+        20,
+        19
+      ],
+      "ColorIndex": 35
+    },
+    {
+      "Indices": [
+        11,
+        10,
+        9
+      ],
+      "ColorIndex": 36
+    }
+  ]
+}

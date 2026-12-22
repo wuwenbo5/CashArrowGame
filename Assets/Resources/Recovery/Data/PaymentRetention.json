@@ -1,0 +1,11 @@
+{
+  "badge": "KEEP YOUR PROGRESS GOING",
+  "title": "A fresh try, a new chance!",
+  "amountLabel": "YOUR WITHDRAWAL AMOUNT",
+  "message": "This payment didn't go through.\nYour game balance is unchanged.",
+  "encouragement": "You can take the next step when you're ready.",
+  "guidance": "Review your payment details or choose another method, then try again.",
+  "primary": "Review Payment Options",
+  "secondary": "Not now",
+  "note": "Check the payment amount and any fees before confirming."
+}

@@ -1,0 +1,102 @@
+package local.arrowlogic.replica;
+
+import org.json.JSONObject;
+import java.net.URLDecoder;
+import java.util.Iterator;
+import java.util.Locale;
+
+/** Callback normalization, independent of Android/SDKs so real JSON cases can be tested on JVM. */
+final class AttributionState {
+    private static final String[] SOURCE = {"network", "channelname", "channel", "channelsource", "mediasource", "msource", "channelid", "source"};
+    private static final String[] ACCOUNT = {"accountid", "maccountid", "advertiserid", "adaccountid", "mediaaccountid"};
+    private static final String[] PLAN = {"adplanid", "campaignid", "mplanid", "planid", "campaign", "adplanname", "campaignname"};
+    private String source = "", account = "", plan = "", from = "";
+    private boolean solarQueried, adjustQueried;
+
+    AttributionState(JSONObject saved) {
+        if (saved == null) return;
+        source = clean(saved.optString("mSource")); account = clean(saved.optString("mAccountId"));
+        plan = clean(saved.optString("mPlanId")); from = clean(saved.optString("from"));
+        // Query completion belongs to this launch, never to the persisted attribution.
+    }
+
+    synchronized boolean accept(JSONObject raw, String sdk) {
+        queried(sdk);
+        if (raw == null) return false;
+        try {
+            JSONObject flat = new JSONObject(); collect(raw, flat, 0);
+            String nextSource = pick(flat, SOURCE), nextPlan = pick(flat, PLAN);
+            // Adjust does not expose a media account ID; do not import one from another SDK.
+            String nextAccount = "adjust".equals(sdk) ? "" : pick(flat, ACCOUNT);
+            if (nextSource.isEmpty() && nextPlan.isEmpty() && nextAccount.isEmpty()) return false;
+            if (nextPlan.isEmpty() && !plan.isEmpty()) return false;
+            if (source.equals(nextSource) && account.equals(nextAccount) && plan.equals(nextPlan) && from.equals(sdk)) return false;
+            source = nextSource; account = nextAccount; plan = nextPlan; from = sdk;
+            return true;
+        } catch (Exception ignored) { return false; }
+    }
+
+    synchronized void queried(String sdk) {
+        if ("adjust".equals(sdk)) adjustQueried = true;
+        if ("solar".equals(sdk)) solarQueried = true;
+    }
+
+    synchronized JSONObject snapshot() {
+        JSONObject out = new JSONObject();
+        try {
+            out.put("mSource", source); out.put("mAccountId", account); out.put("mPlanId", plan);
+            out.put("from", from); out.put("settled", solarQueried && adjustQueried);
+        } catch (Exception ignored) { }
+        return out;
+    }
+
+    private static String key(String text) { return text.replace("#", "").replace("_", "").replace("-", "").trim().toLowerCase(Locale.US); }
+    private static String clean(String text) {
+        if (text == null) return "";
+        String value = text.trim();
+        return "null".equalsIgnoreCase(value) || "(null)".equalsIgnoreCase(value) || "undefined".equalsIgnoreCase(value) ? "" : value;
+    }
+    private static boolean organic(String text) {
+        String value = text.toLowerCase(Locale.US);
+        return value.isEmpty() || value.equals("-1") || value.equals("0") || value.equals("organic") || value.equals("natural")
+            || value.equals("unknown") || value.equals("none") || value.equals("自然量") || value.equals("自然流量");
+    }
+    private static String pick(JSONObject flat, String[] keys) {
+        for (String name : keys) {
+            String value = clean(flat.optString(name));
+            if (!organic(value)) return value.length() > 128 ? value.substring(0, 128) : value;
+        }
+        return "";
+    }
+    private static String decode(String text) {
+        try { return URLDecoder.decode(text, "UTF-8"); } catch (Exception ignored) { return text; }
+    }
+    private static void put(JSONObject out, String name, String text) throws Exception {
+        String value = clean(text), normalized = key(name);
+        if (!value.isEmpty() && !normalized.isEmpty() && !out.has(normalized)) out.put(normalized, value);
+    }
+    private static void collect(JSONObject raw, JSONObject out, int depth) throws Exception {
+        if (depth > 3) return;
+        Iterator<String> names = raw.keys();
+        while (names.hasNext()) {
+            String name = names.next(); Object value = raw.opt(name);
+            if (value instanceof String || value instanceof Number || value instanceof Boolean) put(out, name, String.valueOf(value));
+        }
+        names = raw.keys();
+        while (names.hasNext()) {
+            Object value = raw.opt(names.next());
+            if (value instanceof JSONObject) { collect((JSONObject)value, out, depth + 1); continue; }
+            if (!(value instanceof String)) continue;
+            String text = ((String)value).trim();
+            String decoded = text.contains("%") ? decode(text) : text;
+            if (decoded.startsWith("{")) {
+                try { collect(new JSONObject(decoded), out, depth + 1); } catch (Exception ignored) { }
+            } else if (decoded.contains("=")) {
+                for (String pair : decoded.split("&")) {
+                    int equal = pair.indexOf('=');
+                    if (equal > 0) put(out, decode(pair.substring(0, equal)), decode(pair.substring(equal + 1)));
+                }
+            }
+        }
+    }
+}

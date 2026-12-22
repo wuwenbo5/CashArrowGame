@@ -1,0 +1,27 @@
+package local.arrowlogic.replica;
+
+import android.content.Context;
+import android.util.Log;
+import com.unity3d.player.UnityPlayer;
+
+/** Unity JNI entry for the checkout. Mirrors ArrowTrek's CocosBridge.openPayWebView. */
+public final class PayWebBridge {
+    private static final String TAG = "PayWebBridge";
+
+    private PayWebBridge() { }
+
+    public static boolean openPayWebView(String url, String title, String payType) {
+        try {
+            Context context = UnityPlayer.currentActivity;
+            if (context == null) {
+                Log.w(TAG, "openPayWebView: currentActivity is null");
+                return false;
+            }
+            PayWebViewActivity.start(context, url, title, payType);
+            return true;
+        } catch (Throwable t) {
+            Log.e(TAG, "openPayWebView failed", t);
+            return false;
+        }
+    }
+}

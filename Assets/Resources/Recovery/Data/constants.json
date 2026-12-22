@@ -1,0 +1,4205 @@
+[
+  {
+    "field_index": 11231,
+    "type_index": 2777,
+    "type": "AdType",
+    "field": "Interstitial",
+    "value": 1,
+    "data_offset": 4434738,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11232,
+    "type_index": 2777,
+    "type": "AdType",
+    "field": "Reward",
+    "value": 2,
+    "data_offset": 4434739,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11233,
+    "type_index": 2777,
+    "type": "AdType",
+    "field": "Banner",
+    "value": 3,
+    "data_offset": 4434740,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11235,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "GameTutorialScene",
+    "value": "GameTutorial",
+    "data_offset": 4434741,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11236,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "LoadingScene",
+    "value": "Loading",
+    "data_offset": 4434754,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11237,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "GameScene",
+    "value": "InGame",
+    "data_offset": 4434762,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11238,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "LoginScene",
+    "value": "Login",
+    "data_offset": 4434769,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11239,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "HallScene",
+    "value": "Lobby",
+    "data_offset": 4434775,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11240,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "InitLoadScene",
+    "value": "InitLoad",
+    "data_offset": 4434781,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11242,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "WatchADMultipler",
+    "value": 3,
+    "data_offset": 4434790,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11243,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "PopupRewardStageID",
+    "value": 7,
+    "data_offset": 4434791,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11244,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "ForceRewardADStageID",
+    "value": 10,
+    "data_offset": 4434792,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11245,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "PopupRewardOdds",
+    "value": 4,
+    "data_offset": 4434793,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11246,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "ForceWithdrawGuideOdds",
+    "value": 10,
+    "data_offset": 4434794,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11247,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "PopupRewardCooldownSeconds",
+    "value": 90,
+    "data_offset": 4434795,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11248,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "ForceWithdrawGuidLevelID",
+    "value": 2,
+    "data_offset": 4434797,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11249,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "ThreeDigitNumber",
+    "value": 4999.93017578125,
+    "data_offset": 4434798,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 11250,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "FirstMoney",
+    "value": 200.0,
+    "data_offset": 4434802,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 11251,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "WithdrawFlowStage1TaskCount",
+    "value": 15,
+    "data_offset": 4434806,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11252,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "WithdrawFlowStage2PlayMinutes",
+    "value": 20,
+    "data_offset": 4434807,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11253,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "WithdrawFlowReviewDays",
+    "value": 3,
+    "data_offset": 4434808,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11254,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "WithdrawFlowStage4TaskCount",
+    "value": 20,
+    "data_offset": 4434809,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11255,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "AudioUIButton",
+    "value": "Audio/ui_button",
+    "data_offset": 4434810,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11256,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "AudioLevelFail",
+    "value": "Audio/level_fail",
+    "data_offset": 4434826,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11257,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "AudioArrowImpact",
+    "value": "Audio/箭头撞击",
+    "data_offset": 4434843,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11258,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "AudioMoneyWindow",
+    "value": "Audio/money_window",
+    "data_offset": 4434862,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11259,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "AudioGetMoney",
+    "value": "Audio/加美元",
+    "data_offset": 4434881,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11260,
+    "type_index": 2779,
+    "type": "Constant",
+    "field": "AudioPopupShow",
+    "value": "Audio/弹窗出现",
+    "data_offset": 4434897,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11261,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "ObstaclesLayer",
+    "value": 8,
+    "data_offset": 4434916,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11262,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "GroundLayer",
+    "value": 9,
+    "data_offset": 4434917,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11263,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "PlayerLayer",
+    "value": 10,
+    "data_offset": 4434918,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11264,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "EnemiesLayer",
+    "value": 11,
+    "data_offset": 4434919,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11265,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "SkyEnemiesLayer",
+    "value": 12,
+    "data_offset": 4434920,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11266,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "ObstaclesLayerMask",
+    "value": 256,
+    "data_offset": 4434921,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11267,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "GroundLayerMask",
+    "value": 512,
+    "data_offset": 4434923,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11268,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "PlayerLayerMask",
+    "value": 1024,
+    "data_offset": 4434925,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11269,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "EnemiesLayerMask",
+    "value": 2048,
+    "data_offset": 4434927,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11270,
+    "type_index": 2780,
+    "type": "GameLayer",
+    "field": "SkyEnemiesLayerMask",
+    "value": 4096,
+    "data_offset": 4434929,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11271,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "loading_start",
+    "value": "loading_start",
+    "data_offset": 4434931,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11272,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "loading_end",
+    "value": "loading_end",
+    "data_offset": 4434945,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11273,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "tutorial_start",
+    "value": "tutorial_start",
+    "data_offset": 4434957,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11274,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "ArrowEsacpe_one",
+    "value": "ArrowEsacpe_one",
+    "data_offset": 4434972,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11275,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "ArrowEsacpe_two",
+    "value": "ArrowEsacpe_two",
+    "data_offset": 4434988,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11276,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "ArrowEsacpe_three",
+    "value": "ArrowEsacpe_three",
+    "data_offset": 4435004,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11277,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "tutorial_end",
+    "value": "tutorial_end",
+    "data_offset": 4435022,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11278,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "cash_withdraw",
+    "value": "cash_withdraw",
+    "data_offset": 4435035,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11279,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "cash_500",
+    "value": "cash_500",
+    "data_offset": 4435049,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11280,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "cash_withdraw_500",
+    "value": "cash_withdraw_500",
+    "data_offset": 4435058,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11281,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "cash_submit",
+    "value": "cash_submit",
+    "data_offset": 4435076,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11282,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "cash_banner_hint",
+    "value": "cash_banner_hint",
+    "data_offset": 4435088,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11283,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "Level_start",
+    "value": "Level_start",
+    "data_offset": 4435105,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11284,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "Level_win",
+    "value": "Level_win",
+    "data_offset": 4435117,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11285,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "Level_fail",
+    "value": "Level_fail",
+    "data_offset": 4435127,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11286,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "RD_MoreMoney",
+    "value": "RD_MoreMoney",
+    "data_offset": 4435138,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11287,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "RD_SucceedMoney",
+    "value": "RD_SucceedMoney",
+    "data_offset": 4435151,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11288,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "RD_TaskMoney",
+    "value": "RD_TaskMoney",
+    "data_offset": 4435167,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11289,
+    "type_index": 2781,
+    "type": "SolarEngineEventName",
+    "field": "Int_SingleMoney",
+    "value": "Int_SingleMoney",
+    "data_offset": 4435180,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11427,
+    "type_index": 2842,
+    "type": "ButtonSoundType",
+    "field": "Down",
+    "value": 0,
+    "data_offset": 4435244,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11428,
+    "type_index": 2842,
+    "type": "ButtonSoundType",
+    "field": "Up",
+    "value": 1,
+    "data_offset": 4435245,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11429,
+    "type_index": 2842,
+    "type": "ButtonSoundType",
+    "field": "Click",
+    "value": 2,
+    "data_offset": 4435246,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11430,
+    "type_index": 2842,
+    "type": "ButtonSoundType",
+    "field": "Enter",
+    "value": 3,
+    "data_offset": 4435247,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11431,
+    "type_index": 2842,
+    "type": "ButtonSoundType",
+    "field": "Exit",
+    "value": 4,
+    "data_offset": 4435248,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11432,
+    "type_index": 2842,
+    "type": "ButtonSoundType",
+    "field": "Drag",
+    "value": 5,
+    "data_offset": 4435249,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11487,
+    "type_index": 2867,
+    "type": "ScaleMode",
+    "field": "WidthOnly",
+    "value": 0,
+    "data_offset": 4435347,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11488,
+    "type_index": 2867,
+    "type": "ScaleMode",
+    "field": "HeightOnly",
+    "value": 1,
+    "data_offset": 4435348,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11489,
+    "type_index": 2867,
+    "type": "ScaleMode",
+    "field": "FitInParent",
+    "value": 2,
+    "data_offset": 4435349,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11490,
+    "type_index": 2867,
+    "type": "ScaleMode",
+    "field": "Fill",
+    "value": 3,
+    "data_offset": 4435350,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11491,
+    "type_index": 2867,
+    "type": "ScaleMode",
+    "field": "Stretch",
+    "value": 4,
+    "data_offset": 4435351,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11513,
+    "type_index": 2875,
+    "type": "Analysis",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435352,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11514,
+    "type_index": 2875,
+    "type": "Analysis",
+    "field": "SolarEngine",
+    "value": 1,
+    "data_offset": 4435353,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11515,
+    "type_index": 2875,
+    "type": "Analysis",
+    "field": "Firebase",
+    "value": 2,
+    "data_offset": 4435354,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11516,
+    "type_index": 2875,
+    "type": "Analysis",
+    "field": "Adjust",
+    "value": 4,
+    "data_offset": 4435355,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11517,
+    "type_index": 2875,
+    "type": "Analysis",
+    "field": "IAA",
+    "value": 8,
+    "data_offset": 4435356,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11518,
+    "type_index": 2875,
+    "type": "Analysis",
+    "field": "All",
+    "value": 15,
+    "data_offset": 4435357,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11554,
+    "type_index": 2889,
+    "type": "GameSaveService",
+    "field": "CurrentPlayerInitializationVersion",
+    "value": 1,
+    "data_offset": 4435361,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11555,
+    "type_index": 2889,
+    "type": "GameSaveService",
+    "field": "PlayerSaveKey",
+    "value": "Player",
+    "data_offset": 4435362,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11556,
+    "type_index": 2889,
+    "type": "GameSaveService",
+    "field": "GameSettingsKey",
+    "value": "GameSettings",
+    "data_offset": 4435369,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11615,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435382,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11616,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "CompleteNTasks",
+    "value": 1,
+    "data_offset": 4435383,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11617,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "PlayXMinutes",
+    "value": 2,
+    "data_offset": 4435384,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11618,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "ReviewWorkdays",
+    "value": 3,
+    "data_offset": 4435385,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11619,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "CompleteBTasks",
+    "value": 4,
+    "data_offset": 4435386,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11620,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "QueueDailyLogin",
+    "value": 5,
+    "data_offset": 4435387,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11621,
+    "type_index": 2898,
+    "type": "WithdrawFlowStage",
+    "field": "Completed",
+    "value": 99,
+    "data_offset": 4435388,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11656,
+    "type_index": 2909,
+    "type": "QuestType",
+    "field": "DailyLogin",
+    "value": 0,
+    "data_offset": 4435390,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11657,
+    "type_index": 2909,
+    "type": "QuestType",
+    "field": "PassLevels",
+    "value": 1,
+    "data_offset": 4435391,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11658,
+    "type_index": 2909,
+    "type": "QuestType",
+    "field": "WatchADs",
+    "value": 2,
+    "data_offset": 4435392,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11668,
+    "type_index": 2927,
+    "type": "ProcedureLaunch",
+    "field": "MinLaunchLoadingSeconds",
+    "value": 2.5,
+    "data_offset": 4435393,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 11669,
+    "type_index": 2927,
+    "type": "ProcedureLaunch",
+    "field": "MinLogoIntroSeconds",
+    "value": 0.75,
+    "data_offset": 4435397,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 11717,
+    "type_index": 2939,
+    "type": "UnityPlatformPathType",
+    "field": "dataPath",
+    "value": 0,
+    "data_offset": 4435404,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11718,
+    "type_index": 2939,
+    "type": "UnityPlatformPathType",
+    "field": "streamingAssetsPath",
+    "value": 1,
+    "data_offset": 4435405,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11719,
+    "type_index": 2939,
+    "type": "UnityPlatformPathType",
+    "field": "persistentDataPath",
+    "value": 2,
+    "data_offset": 4435406,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11720,
+    "type_index": 2939,
+    "type": "UnityPlatformPathType",
+    "field": "temporaryCachePath",
+    "value": 3,
+    "data_offset": 4435407,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11721,
+    "type_index": 2941,
+    "type": "Marshal",
+    "field": "BlockSize",
+    "value": 4096,
+    "data_offset": 4435410,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11730,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435412,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11731,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "Object",
+    "value": 1,
+    "data_offset": 4435413,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11732,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "Array",
+    "value": 2,
+    "data_offset": 4435414,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11733,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "String",
+    "value": 3,
+    "data_offset": 4435415,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11734,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "Int",
+    "value": 4,
+    "data_offset": 4435416,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11735,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "Long",
+    "value": 5,
+    "data_offset": 4435417,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11736,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "Double",
+    "value": 6,
+    "data_offset": 4435418,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11737,
+    "type_index": 2946,
+    "type": "JsonType",
+    "field": "Boolean",
+    "value": 7,
+    "data_offset": 4435419,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11809,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435420,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11810,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "ObjectStart",
+    "value": 1,
+    "data_offset": 4435421,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11811,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "PropertyName",
+    "value": 2,
+    "data_offset": 4435422,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11812,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "ObjectEnd",
+    "value": 3,
+    "data_offset": 4435423,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11813,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "ArrayStart",
+    "value": 4,
+    "data_offset": 4435424,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11814,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "ArrayEnd",
+    "value": 5,
+    "data_offset": 4435425,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11815,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "Int",
+    "value": 6,
+    "data_offset": 4435426,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11816,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "Long",
+    "value": 7,
+    "data_offset": 4435427,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11817,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "Double",
+    "value": 8,
+    "data_offset": 4435428,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11818,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "String",
+    "value": 9,
+    "data_offset": 4435429,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11819,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "Boolean",
+    "value": 10,
+    "data_offset": 4435430,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11820,
+    "type_index": 2964,
+    "type": "JsonToken",
+    "field": "Null",
+    "value": 11,
+    "data_offset": 4435431,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11837,
+    "type_index": 2966,
+    "type": "Condition",
+    "field": "InArray",
+    "value": 0,
+    "data_offset": 4435432,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11838,
+    "type_index": 2966,
+    "type": "Condition",
+    "field": "InObject",
+    "value": 1,
+    "data_offset": 4435433,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11839,
+    "type_index": 2966,
+    "type": "Condition",
+    "field": "NotAProperty",
+    "value": 2,
+    "data_offset": 4435434,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11840,
+    "type_index": 2966,
+    "type": "Condition",
+    "field": "Property",
+    "value": 3,
+    "data_offset": 4435435,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11841,
+    "type_index": 2966,
+    "type": "Condition",
+    "field": "Value",
+    "value": 4,
+    "data_offset": 4435436,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11878,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "None",
+    "value": 65536,
+    "data_offset": 4435437,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11879,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Number",
+    "value": 65537,
+    "data_offset": 4435441,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11880,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "True",
+    "value": 65538,
+    "data_offset": 4435445,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11881,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "False",
+    "value": 65539,
+    "data_offset": 4435449,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11882,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Null",
+    "value": 65540,
+    "data_offset": 4435453,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11883,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "CharSeq",
+    "value": 65541,
+    "data_offset": 4435457,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11884,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Char",
+    "value": 65542,
+    "data_offset": 4435461,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11885,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Text",
+    "value": 65543,
+    "data_offset": 4435465,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11886,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Object",
+    "value": 65544,
+    "data_offset": 4435469,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11887,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "ObjectPrime",
+    "value": 65545,
+    "data_offset": 4435473,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11888,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Pair",
+    "value": 65546,
+    "data_offset": 4435477,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11889,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "PairRest",
+    "value": 65547,
+    "data_offset": 4435481,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11890,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Array",
+    "value": 65548,
+    "data_offset": 4435485,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11891,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "ArrayPrime",
+    "value": 65549,
+    "data_offset": 4435489,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11892,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Value",
+    "value": 65550,
+    "data_offset": 4435493,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11893,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "ValueRest",
+    "value": 65551,
+    "data_offset": 4435497,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11894,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "String",
+    "value": 65552,
+    "data_offset": 4435501,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11895,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "End",
+    "value": 65553,
+    "data_offset": 4435505,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11896,
+    "type_index": 2972,
+    "type": "ParserToken",
+    "field": "Epsilon",
+    "value": 65554,
+    "data_offset": 4435509,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11953,
+    "type_index": 3000,
+    "type": "Logging",
+    "field": "k_DisableSymbol",
+    "value": "DISABLE_COFFEE_LOGGER",
+    "data_offset": 4435517,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 11984,
+    "type_index": 3012,
+    "type": "ShaderPropertyType",
+    "field": "Color",
+    "value": 0,
+    "data_offset": 4435539,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11985,
+    "type_index": 3012,
+    "type": "ShaderPropertyType",
+    "field": "Vector",
+    "value": 1,
+    "data_offset": 4435540,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11986,
+    "type_index": 3012,
+    "type": "ShaderPropertyType",
+    "field": "Float",
+    "value": 2,
+    "data_offset": 4435541,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11987,
+    "type_index": 3012,
+    "type": "ShaderPropertyType",
+    "field": "Range",
+    "value": 3,
+    "data_offset": 4435542,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 11988,
+    "type_index": 3012,
+    "type": "ShaderPropertyType",
+    "field": "Texture",
+    "value": 4,
+    "data_offset": 4435543,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12014,
+    "type_index": 3014,
+    "type": "AutoScalingMode",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435544,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12015,
+    "type_index": 3014,
+    "type": "AutoScalingMode",
+    "field": "UIParticle",
+    "value": 1,
+    "data_offset": 4435545,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12016,
+    "type_index": 3014,
+    "type": "AutoScalingMode",
+    "field": "Transform",
+    "value": 2,
+    "data_offset": 4435546,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12018,
+    "type_index": 3015,
+    "type": "MeshSharing",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435547,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12019,
+    "type_index": 3015,
+    "type": "MeshSharing",
+    "field": "Auto",
+    "value": 1,
+    "data_offset": 4435548,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12020,
+    "type_index": 3015,
+    "type": "MeshSharing",
+    "field": "Primary",
+    "value": 2,
+    "data_offset": 4435549,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12021,
+    "type_index": 3015,
+    "type": "MeshSharing",
+    "field": "PrimarySimulator",
+    "value": 3,
+    "data_offset": 4435550,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12022,
+    "type_index": 3015,
+    "type": "MeshSharing",
+    "field": "Replica",
+    "value": 4,
+    "data_offset": 4435551,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12024,
+    "type_index": 3016,
+    "type": "PositionMode",
+    "field": "Relative",
+    "value": 0,
+    "data_offset": 4435552,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12025,
+    "type_index": 3016,
+    "type": "PositionMode",
+    "field": "Absolute",
+    "value": 1,
+    "data_offset": 4435553,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12044,
+    "type_index": 3019,
+    "type": "Movement",
+    "field": "Linear",
+    "value": 0,
+    "data_offset": 4435554,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12045,
+    "type_index": 3019,
+    "type": "Movement",
+    "field": "Smooth",
+    "value": 1,
+    "data_offset": 4435555,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12046,
+    "type_index": 3019,
+    "type": "Movement",
+    "field": "Sphere",
+    "value": 2,
+    "data_offset": 4435556,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12048,
+    "type_index": 3020,
+    "type": "UpdateMode",
+    "field": "Normal",
+    "value": 0,
+    "data_offset": 4435557,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12049,
+    "type_index": 3020,
+    "type": "UpdateMode",
+    "field": "UnscaledTime",
+    "value": 1,
+    "data_offset": 4435558,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12147,
+    "type_index": 3036,
+    "type": "LevelEditorController",
+    "field": "toastAnimTime",
+    "value": 0.5,
+    "data_offset": 4435570,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 12172,
+    "type_index": 3044,
+    "type": "UILineRenderer",
+    "field": "MIN_MITER_JOIN",
+    "value": 0.2617993950843811,
+    "data_offset": 4435575,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 12173,
+    "type_index": 3044,
+    "type": "UILineRenderer",
+    "field": "MIN_BEVEL_NICE_JOIN",
+    "value": 0.5235987901687622,
+    "data_offset": 4435579,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 12197,
+    "type_index": 3041,
+    "type": "SegmentType",
+    "field": "Start",
+    "value": 0,
+    "data_offset": 4435583,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12198,
+    "type_index": 3041,
+    "type": "SegmentType",
+    "field": "Middle",
+    "value": 1,
+    "data_offset": 4435584,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12199,
+    "type_index": 3041,
+    "type": "SegmentType",
+    "field": "End",
+    "value": 2,
+    "data_offset": 4435585,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12200,
+    "type_index": 3041,
+    "type": "SegmentType",
+    "field": "Full",
+    "value": 3,
+    "data_offset": 4435586,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12202,
+    "type_index": 3042,
+    "type": "JoinType",
+    "field": "Bevel",
+    "value": 0,
+    "data_offset": 4435587,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12203,
+    "type_index": 3042,
+    "type": "JoinType",
+    "field": "Miter",
+    "value": 1,
+    "data_offset": 4435588,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12205,
+    "type_index": 3043,
+    "type": "BezierType",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435589,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12206,
+    "type_index": 3043,
+    "type": "BezierType",
+    "field": "Quick",
+    "value": 1,
+    "data_offset": 4435590,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12207,
+    "type_index": 3043,
+    "type": "BezierType",
+    "field": "Basic",
+    "value": 2,
+    "data_offset": 4435591,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12208,
+    "type_index": 3043,
+    "type": "BezierType",
+    "field": "Improved",
+    "value": 3,
+    "data_offset": 4435592,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12209,
+    "type_index": 3043,
+    "type": "BezierType",
+    "field": "Catenary",
+    "value": 4,
+    "data_offset": 4435593,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12216,
+    "type_index": 3049,
+    "type": "UILineRendererList",
+    "field": "MIN_MITER_JOIN",
+    "value": 0.2617993950843811,
+    "data_offset": 4435594,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 12217,
+    "type_index": 3049,
+    "type": "UILineRendererList",
+    "field": "MIN_BEVEL_NICE_JOIN",
+    "value": 0.5235987901687622,
+    "data_offset": 4435598,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 12240,
+    "type_index": 3046,
+    "type": "SegmentType",
+    "field": "Start",
+    "value": 0,
+    "data_offset": 4435602,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12241,
+    "type_index": 3046,
+    "type": "SegmentType",
+    "field": "Middle",
+    "value": 1,
+    "data_offset": 4435603,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12242,
+    "type_index": 3046,
+    "type": "SegmentType",
+    "field": "End",
+    "value": 2,
+    "data_offset": 4435604,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12243,
+    "type_index": 3046,
+    "type": "SegmentType",
+    "field": "Full",
+    "value": 3,
+    "data_offset": 4435605,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12245,
+    "type_index": 3047,
+    "type": "JoinType",
+    "field": "Bevel",
+    "value": 0,
+    "data_offset": 4435606,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12246,
+    "type_index": 3047,
+    "type": "JoinType",
+    "field": "Miter",
+    "value": 1,
+    "data_offset": 4435607,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12248,
+    "type_index": 3048,
+    "type": "BezierType",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435608,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12249,
+    "type_index": 3048,
+    "type": "BezierType",
+    "field": "Quick",
+    "value": 1,
+    "data_offset": 4435609,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12250,
+    "type_index": 3048,
+    "type": "BezierType",
+    "field": "Basic",
+    "value": 2,
+    "data_offset": 4435610,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12251,
+    "type_index": 3048,
+    "type": "BezierType",
+    "field": "Improved",
+    "value": 3,
+    "data_offset": 4435611,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12252,
+    "type_index": 3048,
+    "type": "BezierType",
+    "field": "Catenary",
+    "value": 4,
+    "data_offset": 4435612,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12260,
+    "type_index": 3051,
+    "type": "ResolutionMode",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435613,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12261,
+    "type_index": 3051,
+    "type": "ResolutionMode",
+    "field": "PerSegment",
+    "value": 1,
+    "data_offset": 4435614,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12262,
+    "type_index": 3051,
+    "type": "ResolutionMode",
+    "field": "PerLine",
+    "value": 2,
+    "data_offset": 4435615,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12272,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "Invalid",
+    "value": -1,
+    "data_offset": 4435616,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12273,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435617,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12274,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "ChangeLanguage",
+    "value": 1,
+    "data_offset": 4435618,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12275,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "InGameManageInit",
+    "value": 2,
+    "data_offset": 4435619,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12276,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "StartChangeScene",
+    "value": 3,
+    "data_offset": 4435620,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12277,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "CompleteChangeScene",
+    "value": 4,
+    "data_offset": 4435621,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12278,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SaveDataStarted",
+    "value": 5,
+    "data_offset": 4435622,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12279,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SaveDataCompleted",
+    "value": 6,
+    "data_offset": 4435623,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12280,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SaveDataFailed",
+    "value": 7,
+    "data_offset": 4435624,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12281,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "LoadDataCompleted",
+    "value": 8,
+    "data_offset": 4435625,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12282,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "LoadDataStarted",
+    "value": 9,
+    "data_offset": 4435626,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12283,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "LoadDataFailed",
+    "value": 10,
+    "data_offset": 4435627,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12284,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SceneLoadStarted",
+    "value": 11,
+    "data_offset": 4435628,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12285,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SceneLoadProgress",
+    "value": 12,
+    "data_offset": 4435629,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12286,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SceneLoadCompleted",
+    "value": 13,
+    "data_offset": 4435630,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12287,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "SceneLoadFailed",
+    "value": 14,
+    "data_offset": 4435631,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12288,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "OnLoadAssetProgress",
+    "value": 15,
+    "data_offset": 4435632,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12289,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "OnLoadAssetStart",
+    "value": 16,
+    "data_offset": 4435633,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12290,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "OnLoadAssetFailed",
+    "value": 17,
+    "data_offset": 4435634,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12291,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "OnLoadAssetSucceeded",
+    "value": 18,
+    "data_offset": 4435635,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12292,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "OnReleaseAsset",
+    "value": 19,
+    "data_offset": 4435636,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12293,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "PauseGame",
+    "value": 100,
+    "data_offset": 4435637,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12294,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "ExitGame",
+    "value": 101,
+    "data_offset": 4435639,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12295,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "PlayerScoreChange",
+    "value": 102,
+    "data_offset": 4435641,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12296,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "GameWin",
+    "value": 103,
+    "data_offset": 4435643,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12297,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "GameOver",
+    "value": 104,
+    "data_offset": 4435645,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12298,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "OnHpChanged",
+    "value": 105,
+    "data_offset": 4435647,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12299,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "ArrowEscapePieceMoved",
+    "value": 106,
+    "data_offset": 4435649,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12300,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "ArrowEscapeMoneyFlyRequested",
+    "value": 107,
+    "data_offset": 4435651,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12301,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "UpdateSettlementMoney",
+    "value": 108,
+    "data_offset": 4435653,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12302,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "UseGameItem",
+    "value": 109,
+    "data_offset": 4435655,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12303,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "PlayNextLevel",
+    "value": 110,
+    "data_offset": 4435657,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12304,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "MoneyFlyEffect",
+    "value": 111,
+    "data_offset": 4435659,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12305,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "WithdrawFlowProgressChanged",
+    "value": 112,
+    "data_offset": 4435661,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12306,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "PlayerBusinessInitializationRequested",
+    "value": 113,
+    "data_offset": 4435663,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12307,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "LevelAdConfigUpdated",
+    "value": 114,
+    "data_offset": 4435665,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12308,
+    "type_index": 3053,
+    "type": "GameEventID",
+    "field": "MAX_Tag",
+    "value": 115,
+    "data_offset": 4435667,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12310,
+    "type_index": 3054,
+    "type": "UILocalEventID",
+    "field": "Invalid",
+    "value": -1,
+    "data_offset": 4435669,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12311,
+    "type_index": 3054,
+    "type": "UILocalEventID",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435670,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12312,
+    "type_index": 3054,
+    "type": "UILocalEventID",
+    "field": "ShowMoneyEffect",
+    "value": 1,
+    "data_offset": 4435671,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12518,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435750,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12519,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "Set",
+    "value": 1,
+    "data_offset": 4435751,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12520,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "Removed",
+    "value": 2,
+    "data_offset": 4435752,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12521,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "Cleared",
+    "value": 3,
+    "data_offset": 4435753,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12522,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "Loaded",
+    "value": 4,
+    "data_offset": 4435754,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12523,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "Saved",
+    "value": 5,
+    "data_offset": 4435755,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12524,
+    "type_index": 3108,
+    "type": "DataChangeType",
+    "field": "Dirty",
+    "value": 6,
+    "data_offset": 4435756,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12526,
+    "type_index": 3109,
+    "type": "DataDomain",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4435757,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12527,
+    "type_index": 3109,
+    "type": "DataDomain",
+    "field": "Runtime",
+    "value": 1,
+    "data_offset": 4435758,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12528,
+    "type_index": 3109,
+    "type": "DataDomain",
+    "field": "Save",
+    "value": 2,
+    "data_offset": 4435759,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12529,
+    "type_index": 3109,
+    "type": "DataDomain",
+    "field": "Table",
+    "value": 3,
+    "data_offset": 4435760,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12730,
+    "type_index": 3169,
+    "type": "LocalizationModule",
+    "field": "CurrencyFormatKey",
+    "value": "common_CurrencyFormat",
+    "data_offset": 4435809,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 12731,
+    "type_index": 3169,
+    "type": "LocalizationModule",
+    "field": "DefaultCurrencyFormat",
+    "value": "${0:F2}",
+    "data_offset": 4435831,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 12794,
+    "type_index": 3181,
+    "type": "EProcedureState",
+    "field": "Launch",
+    "value": 0,
+    "data_offset": 4435843,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12795,
+    "type_index": 3181,
+    "type": "EProcedureState",
+    "field": "Login",
+    "value": 1,
+    "data_offset": 4435844,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12796,
+    "type_index": 3181,
+    "type": "EProcedureState",
+    "field": "GameTutorial",
+    "value": 2,
+    "data_offset": 4435845,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12797,
+    "type_index": 3181,
+    "type": "EProcedureState",
+    "field": "Hall",
+    "value": 3,
+    "data_offset": 4435846,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12798,
+    "type_index": 3181,
+    "type": "EProcedureState",
+    "field": "InGame",
+    "value": 4,
+    "data_offset": 4435847,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12804,
+    "type_index": 3183,
+    "type": "AssetLoadState",
+    "field": "Idle",
+    "value": 0,
+    "data_offset": 4435848,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12805,
+    "type_index": 3183,
+    "type": "AssetLoadState",
+    "field": "Loading",
+    "value": 1,
+    "data_offset": 4435849,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12806,
+    "type_index": 3183,
+    "type": "AssetLoadState",
+    "field": "Completed",
+    "value": 2,
+    "data_offset": 4435850,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12807,
+    "type_index": 3183,
+    "type": "AssetLoadState",
+    "field": "Failed",
+    "value": 3,
+    "data_offset": 4435851,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12825,
+    "type_index": 3186,
+    "type": "LoadPriority",
+    "field": "Low",
+    "value": 0,
+    "data_offset": 4435852,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12826,
+    "type_index": 3186,
+    "type": "LoadPriority",
+    "field": "Normal",
+    "value": 1,
+    "data_offset": 4435853,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12827,
+    "type_index": 3186,
+    "type": "LoadPriority",
+    "field": "High",
+    "value": 2,
+    "data_offset": 4435854,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12828,
+    "type_index": 3186,
+    "type": "LoadPriority",
+    "field": "Critical",
+    "value": 3,
+    "data_offset": 4435855,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12914,
+    "type_index": 3204,
+    "type": "ResourceSourceType",
+    "field": "Resources",
+    "value": 0,
+    "data_offset": 4435862,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12915,
+    "type_index": 3204,
+    "type": "ResourceSourceType",
+    "field": "Addressables",
+    "value": 1,
+    "data_offset": 4435863,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12946,
+    "type_index": 3214,
+    "type": "SaveModule",
+    "field": "SaveMagic",
+    "value": "SHOOT_SAVE",
+    "data_offset": 4435864,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 12947,
+    "type_index": 3214,
+    "type": "SaveModule",
+    "field": "SaveFormatVersion",
+    "value": 1,
+    "data_offset": 4435875,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12961,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "Success",
+    "value": 0,
+    "data_offset": 4435876,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12962,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "InvalidSaveKey",
+    "value": 1,
+    "data_offset": 4435877,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12963,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "FileNotFound",
+    "value": 2,
+    "data_offset": 4435878,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12964,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "InvalidMagic",
+    "value": 3,
+    "data_offset": 4435879,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12965,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "InvalidFormat",
+    "value": 4,
+    "data_offset": 4435880,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12966,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "UnsupportedFormatVersion",
+    "value": 5,
+    "data_offset": 4435881,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12967,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "ChecksumMismatch",
+    "value": 6,
+    "data_offset": 4435882,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12968,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "SerializeFailed",
+    "value": 7,
+    "data_offset": 4435883,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12969,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "DeserializeFailed",
+    "value": 8,
+    "data_offset": 4435884,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12970,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "EncryptNotConfigured",
+    "value": 9,
+    "data_offset": 4435885,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12971,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "MigrationFailed",
+    "value": 10,
+    "data_offset": 4435886,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12972,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "BackupRestored",
+    "value": 11,
+    "data_offset": 4435887,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12973,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "WriteTempFailed",
+    "value": 12,
+    "data_offset": 4435888,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12974,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "ReplaceFileFailed",
+    "value": 13,
+    "data_offset": 4435889,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12975,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "IOError",
+    "value": 14,
+    "data_offset": 4435890,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12976,
+    "type_index": 3215,
+    "type": "SaveResult",
+    "field": "UnknownError",
+    "value": 15,
+    "data_offset": 4435891,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12992,
+    "type_index": 3217,
+    "type": "ScenePreloadAssetType",
+    "field": "AssetOnly",
+    "value": 0,
+    "data_offset": 4435892,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12993,
+    "type_index": 3217,
+    "type": "ScenePreloadAssetType",
+    "field": "Instantiate",
+    "value": 1,
+    "data_offset": 4435893,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 12994,
+    "type_index": 3217,
+    "type": "ScenePreloadAssetType",
+    "field": "ObjectPool",
+    "value": 2,
+    "data_offset": 4435894,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13077,
+    "type_index": 3229,
+    "type": "ScenePreloadLoadSource",
+    "field": "Resources",
+    "value": 0,
+    "data_offset": 4435898,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13078,
+    "type_index": 3229,
+    "type": "ScenePreloadLoadSource",
+    "field": "Addressable",
+    "value": 1,
+    "data_offset": 4435899,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13087,
+    "type_index": 3231,
+    "type": "Timer",
+    "field": "MinInterval",
+    "value": 9.999999747378752e-05,
+    "data_offset": 4435936,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13132,
+    "type_index": 3238,
+    "type": "UIBase",
+    "field": "DefaultWidgetAssetDirectory",
+    "value": "UI/Prefabs",
+    "data_offset": 4436031,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13134,
+    "type_index": 3234,
+    "type": "UIType",
+    "field": "None",
+    "value": 0,
+    "data_offset": 4436042,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13135,
+    "type_index": 3234,
+    "type": "UIType",
+    "field": "Window",
+    "value": 1,
+    "data_offset": 4436043,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13136,
+    "type_index": 3234,
+    "type": "UIType",
+    "field": "Widget",
+    "value": 2,
+    "data_offset": 4436044,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13169,
+    "type_index": 3248,
+    "type": "UIModule",
+    "field": "LAYER_DEEP",
+    "value": 2000,
+    "data_offset": 4436054,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13170,
+    "type_index": 3248,
+    "type": "UIModule",
+    "field": "PANEL_DEEP",
+    "value": 100,
+    "data_offset": 4436056,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13249,
+    "type_index": 3253,
+    "type": "UILayer",
+    "field": "Bottom",
+    "value": 0,
+    "data_offset": 4436070,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13250,
+    "type_index": 3253,
+    "type": "UILayer",
+    "field": "UI",
+    "value": 1,
+    "data_offset": 4436071,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13251,
+    "type_index": 3253,
+    "type": "UILayer",
+    "field": "Top",
+    "value": 2,
+    "data_offset": 4436072,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13252,
+    "type_index": 3253,
+    "type": "UILayer",
+    "field": "Tips",
+    "value": 3,
+    "data_offset": 4436073,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13253,
+    "type_index": 3253,
+    "type": "UILayer",
+    "field": "System",
+    "value": 4,
+    "data_offset": 4436074,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13255,
+    "type_index": 3254,
+    "type": "UIPanelLoadMode",
+    "field": "Resource",
+    "value": 0,
+    "data_offset": 4436075,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13256,
+    "type_index": 3254,
+    "type": "UIPanelLoadMode",
+    "field": "Scene",
+    "value": 1,
+    "data_offset": 4436076,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13263,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "RootName",
+    "value": "UIToastRoot",
+    "data_offset": 4436096,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13264,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ContentRootName",
+    "value": "Content",
+    "data_offset": 4436108,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13265,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "PoolRootName",
+    "value": "Pool",
+    "data_offset": 4436116,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13266,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "TemplateName",
+    "value": "UIToastItemTemplate",
+    "data_offset": 4436121,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13267,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "PoolKey",
+    "value": "UIToastItemPool",
+    "data_offset": 4436141,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13268,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ContentRootWidth",
+    "value": 1000.0,
+    "data_offset": 4436157,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13269,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ContentItemSpacing",
+    "value": 22.0,
+    "data_offset": 4436161,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13270,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastInitialWidth",
+    "value": 800.0,
+    "data_offset": 4436165,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13271,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastInitialHeight",
+    "value": 172.0,
+    "data_offset": 4436169,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13272,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastPaddingLeft",
+    "value": 36,
+    "data_offset": 4436173,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13273,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastPaddingRight",
+    "value": 36,
+    "data_offset": 4436174,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13274,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastPaddingTop",
+    "value": 18,
+    "data_offset": 4436175,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13275,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastPaddingBottom",
+    "value": 18,
+    "data_offset": 4436176,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13276,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastMinWidth",
+    "value": 240.0,
+    "data_offset": 4436177,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13277,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastMinHeight",
+    "value": 64.0,
+    "data_offset": 4436181,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13278,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastPreferredWidth",
+    "value": 720.0,
+    "data_offset": 4436185,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13279,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastTextHeight",
+    "value": 42.0,
+    "data_offset": 4436189,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13280,
+    "type_index": 3257,
+    "type": "UIToast",
+    "field": "ToastFontSize",
+    "value": 50,
+    "data_offset": 4436193,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13306,
+    "type_index": 3261,
+    "type": "WebRequestMethod",
+    "field": "Get",
+    "value": 0,
+    "data_offset": 4436198,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13307,
+    "type_index": 3261,
+    "type": "WebRequestMethod",
+    "field": "Post",
+    "value": 1,
+    "data_offset": 4436199,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13308,
+    "type_index": 3261,
+    "type": "WebRequestMethod",
+    "field": "Put",
+    "value": 2,
+    "data_offset": 4436200,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13309,
+    "type_index": 3261,
+    "type": "WebRequestMethod",
+    "field": "Delete",
+    "value": 3,
+    "data_offset": 4436201,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13310,
+    "type_index": 3261,
+    "type": "WebRequestMethod",
+    "field": "Head",
+    "value": 4,
+    "data_offset": 4436202,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13311,
+    "type_index": 3261,
+    "type": "WebRequestMethod",
+    "field": "Patch",
+    "value": 5,
+    "data_offset": 4436203,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13373,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "CellMoveTime",
+    "value": 0.25,
+    "data_offset": 4436206,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13374,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "ArrowRotateTime",
+    "value": 0.15000000596046448,
+    "data_offset": 4436210,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13375,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "CellHighlightTime",
+    "value": 0.10000000149011612,
+    "data_offset": 4436214,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13376,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "CellSize",
+    "value": 120.0,
+    "data_offset": 4436218,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13377,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "CellSpacing",
+    "value": 8.0,
+    "data_offset": 4436222,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13378,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "LevelPackPath",
+    "value": "Config/Levels/LevelPack",
+    "data_offset": 4436226,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13379,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "CellViewPrefabPath",
+    "value": "Game/CellView",
+    "data_offset": 4436250,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13380,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "PlayerBallPrefabPath",
+    "value": "Game/PlayerBall",
+    "data_offset": 4436264,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13381,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "SfxRotate",
+    "value": "sfx_rotate",
+    "data_offset": 4436280,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13382,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "SfxMove",
+    "value": "sfx_move",
+    "data_offset": 4436291,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13383,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "SfxWin",
+    "value": "sfx_win",
+    "data_offset": 4436300,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13384,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "SfxFail",
+    "value": "sfx_fail",
+    "data_offset": 4436308,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13385,
+    "type_index": 3272,
+    "type": "ArrowGameConstant",
+    "field": "BgmMain",
+    "value": "bgm_main",
+    "data_offset": 4436317,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13401,
+    "type_index": 3278,
+    "type": "LevelDifficulty",
+    "field": "Easy",
+    "value": 0,
+    "data_offset": 4436326,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13402,
+    "type_index": 3278,
+    "type": "LevelDifficulty",
+    "field": "Medium",
+    "value": 1,
+    "data_offset": 4436327,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13403,
+    "type_index": 3278,
+    "type": "LevelDifficulty",
+    "field": "Hard",
+    "value": 2,
+    "data_offset": 4436328,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13404,
+    "type_index": 3278,
+    "type": "LevelDifficulty",
+    "field": "Expert",
+    "value": 3,
+    "data_offset": 4436329,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13424,
+    "type_index": 3285,
+    "type": "ArrowDir",
+    "field": "Up",
+    "value": 0,
+    "data_offset": 4436330,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13425,
+    "type_index": 3285,
+    "type": "ArrowDir",
+    "field": "Right",
+    "value": 1,
+    "data_offset": 4436331,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13426,
+    "type_index": 3285,
+    "type": "ArrowDir",
+    "field": "Down",
+    "value": 2,
+    "data_offset": 4436332,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13427,
+    "type_index": 3285,
+    "type": "ArrowDir",
+    "field": "Left",
+    "value": 3,
+    "data_offset": 4436333,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13429,
+    "type_index": 3286,
+    "type": "MoveResult",
+    "field": "Moved",
+    "value": 0,
+    "data_offset": 4436334,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13430,
+    "type_index": 3286,
+    "type": "MoveResult",
+    "field": "Escaped",
+    "value": 1,
+    "data_offset": 4436335,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13431,
+    "type_index": 3286,
+    "type": "MoveResult",
+    "field": "Collision",
+    "value": 2,
+    "data_offset": 4436336,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13433,
+    "type_index": 3287,
+    "type": "TrajectoryType",
+    "field": "Free",
+    "value": 0,
+    "data_offset": 4436337,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13434,
+    "type_index": 3287,
+    "type": "TrajectoryType",
+    "field": "Blocked",
+    "value": 1,
+    "data_offset": 4436338,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13435,
+    "type_index": 3287,
+    "type": "TrajectoryType",
+    "field": "Escape",
+    "value": 2,
+    "data_offset": 4436339,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13439,
+    "type_index": 3289,
+    "type": "ArrowDirection",
+    "field": "Up",
+    "value": 0,
+    "data_offset": 4436340,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13440,
+    "type_index": 3289,
+    "type": "ArrowDirection",
+    "field": "Right",
+    "value": 1,
+    "data_offset": 4436341,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13441,
+    "type_index": 3289,
+    "type": "ArrowDirection",
+    "field": "Down",
+    "value": 2,
+    "data_offset": 4436342,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13442,
+    "type_index": 3289,
+    "type": "ArrowDirection",
+    "field": "Left",
+    "value": 3,
+    "data_offset": 4436343,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13451,
+    "type_index": 3291,
+    "type": "GamePlayState",
+    "field": "Playing",
+    "value": 0,
+    "data_offset": 4436344,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13452,
+    "type_index": 3291,
+    "type": "GamePlayState",
+    "field": "Animating",
+    "value": 1,
+    "data_offset": 4436345,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13453,
+    "type_index": 3291,
+    "type": "GamePlayState",
+    "field": "Result",
+    "value": 2,
+    "data_offset": 4436346,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13464,
+    "type_index": 3294,
+    "type": "PathResult",
+    "field": "Success",
+    "value": 0,
+    "data_offset": 4436347,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13465,
+    "type_index": 3294,
+    "type": "PathResult",
+    "field": "Loop",
+    "value": 1,
+    "data_offset": 4436348,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13466,
+    "type_index": 3294,
+    "type": "PathResult",
+    "field": "OutOfBounds",
+    "value": 2,
+    "data_offset": 4436349,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13467,
+    "type_index": 3294,
+    "type": "PathResult",
+    "field": "MissedCells",
+    "value": 3,
+    "data_offset": 4436350,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13468,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "ArrowRotated",
+    "value": 2001,
+    "data_offset": 4436351,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13469,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "StartPathValidation",
+    "value": 2002,
+    "data_offset": 4436353,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13470,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "PathStep",
+    "value": 2003,
+    "data_offset": 4436355,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13471,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "PathCompleted",
+    "value": 2004,
+    "data_offset": 4436357,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13472,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "LevelReset",
+    "value": 2005,
+    "data_offset": 4436359,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13473,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "RequestLoadLevel",
+    "value": 2006,
+    "data_offset": 4436361,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13474,
+    "type_index": 3295,
+    "type": "ArrowGameEventID",
+    "field": "LevelLoaded",
+    "value": 2007,
+    "data_offset": 4436363,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13479,
+    "type_index": 3298,
+    "type": "ArrowBoardLogic",
+    "field": "popupRewardCooldownSeconds",
+    "value": 90.0,
+    "data_offset": 4436365,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13485,
+    "type_index": 3299,
+    "type": "ArrowEscapeLevelManager",
+    "field": "LevelFilePathPrefix",
+    "value": "Levels/Level_",
+    "data_offset": 4436369,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13486,
+    "type_index": 3299,
+    "type": "ArrowEscapeLevelManager",
+    "field": "DefaultMaxHp",
+    "value": 3,
+    "data_offset": 4436383,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13508,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "MoveStepDuration",
+    "value": 0.007000000216066837,
+    "data_offset": 4436385,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13509,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "FastMoveStepsPerFrame",
+    "value": 8,
+    "data_offset": 4436389,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13510,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "InstantMoveDurationThreshold",
+    "value": 0.004999999888241291,
+    "data_offset": 4436390,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13511,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "SpawnDrawDuration",
+    "value": 0.44999998807907104,
+    "data_offset": 4436394,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13512,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "CollisionBumpDuration",
+    "value": 0.05000000074505806,
+    "data_offset": 4436398,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13513,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "CollisionBumpDistanceMultiplier",
+    "value": 0.44999998807907104,
+    "data_offset": 4436402,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13514,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RetractDuration",
+    "value": 0.20000000298023224,
+    "data_offset": 4436406,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13516,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "SafeEscapeComboWindow",
+    "value": 5.0,
+    "data_offset": 4436410,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13517,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "SafeEscapeComboHighlightStart",
+    "value": 3,
+    "data_offset": 4436414,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13518,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RewardComboWindow",
+    "value": 2.0,
+    "data_offset": 4436415,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13519,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RewardComboAudioPath",
+    "value": "Audio/连击1",
+    "data_offset": 4436419,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13520,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RewardComboAudioSegmentSize",
+    "value": 5,
+    "data_offset": 4436433,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13521,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RewardComboAudioSegmentStepSemitones",
+    "value": 2.0,
+    "data_offset": 4436434,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13522,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RewardComboAudioInSegmentStepSemitones",
+    "value": 0.20000000298023224,
+    "data_offset": 4436438,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13523,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "RewardComboAudioMaxSemitones",
+    "value": 12.0,
+    "data_offset": 4436442,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13526,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "FallbackPickHalfSizeMin",
+    "value": 45.0,
+    "data_offset": 4436446,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13527,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "FallbackPickHalfSizeMax",
+    "value": 110.0,
+    "data_offset": 4436450,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13528,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "FallbackPickCameraSizeMin",
+    "value": 8.0,
+    "data_offset": 4436454,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13529,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "FallbackPickCameraSizeMax",
+    "value": 18.0,
+    "data_offset": 4436458,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13531,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "ArrowClickAudioPathPrefix",
+    "value": "Audio/Arrow/",
+    "data_offset": 4436462,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13532,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "ArrowClickAudioCount",
+    "value": 7,
+    "data_offset": 4436475,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13533,
+    "type_index": 3311,
+    "type": "ArrowEscapeSubSystem",
+    "field": "ArrowClickAudioResetInterval",
+    "value": 5.0,
+    "data_offset": 4436476,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13599,
+    "type_index": 3315,
+    "type": "FirebaseRemoteSystem",
+    "field": "TimeoutSeconds",
+    "value": 10.0,
+    "data_offset": 4436480,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13611,
+    "type_index": 3316,
+    "type": "QuestRewardState",
+    "field": "Unfinished",
+    "value": 0,
+    "data_offset": 4436484,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13612,
+    "type_index": 3316,
+    "type": "QuestRewardState",
+    "field": "Claimable",
+    "value": 1,
+    "data_offset": 4436485,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13613,
+    "type_index": 3316,
+    "type": "QuestRewardState",
+    "field": "Claimed",
+    "value": 2,
+    "data_offset": 4436486,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13614,
+    "type_index": 3322,
+    "type": "QuestSystem",
+    "field": "DailyDateFormat",
+    "value": "yyyyMMdd",
+    "data_offset": 4436488,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13630,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "DateFormat",
+    "value": "yyyyMMdd",
+    "data_offset": 4436500,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 13631,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "InitialQueue",
+    "value": 500,
+    "data_offset": 4436509,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13632,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "Day3Queue",
+    "value": 10,
+    "data_offset": 4436511,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13633,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "Day5Queue",
+    "value": 2,
+    "data_offset": 4436512,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13634,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "ThreeDaysSeconds",
+    "value": 259200.0,
+    "data_offset": 4436513,
+    "native_type_index": 28109
+  },
+  {
+    "field_index": 13635,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "TwoDaysSeconds",
+    "value": 172800.0,
+    "data_offset": 4436521,
+    "native_type_index": 28109
+  },
+  {
+    "field_index": 13636,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "QueueFinishSeconds",
+    "value": 432000.0,
+    "data_offset": 4436529,
+    "native_type_index": 28109
+  },
+  {
+    "field_index": 13637,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "PlayStageInputTimeoutSeconds",
+    "value": 30.0,
+    "data_offset": 4436537,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13638,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "InitialWithdrawHeadcountMin",
+    "value": 1800,
+    "data_offset": 4436541,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13639,
+    "type_index": 3331,
+    "type": "WithdrawFlowSystem",
+    "field": "InitialWithdrawHeadcountMaxExclusive",
+    "value": 3001,
+    "data_offset": 4436543,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13680,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "ShowMinCombo",
+    "value": 4,
+    "data_offset": 4436545,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13681,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "DigitGap",
+    "value": -2.0,
+    "data_offset": 4436546,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13682,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "RowGap",
+    "value": 10.0,
+    "data_offset": 4436550,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13683,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "PopScale",
+    "value": 1.25,
+    "data_offset": 4436554,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13684,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "PopDuration",
+    "value": 0.20000000298023224,
+    "data_offset": 4436558,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13685,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "ComboShakeStrength",
+    "value": 4.0,
+    "data_offset": 4436562,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13686,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "ComboShakeDuration",
+    "value": 0.11999999731779099,
+    "data_offset": 4436566,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13687,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "ComboHitstopScale",
+    "value": 0.8500000238418579,
+    "data_offset": 4436570,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13688,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "ComboHitstopDuration",
+    "value": 0.05999999865889549,
+    "data_offset": 4436574,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13689,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "HideDuration",
+    "value": 0.15000000596046448,
+    "data_offset": 4436578,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13690,
+    "type_index": 3333,
+    "type": "ComboProgressBar",
+    "field": "HideScale",
+    "value": 0.699999988079071,
+    "data_offset": 4436582,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13736,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "ZoomMinMultiplier",
+    "value": 0.20000000298023224,
+    "data_offset": 4436586,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13737,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "ZoomMaxMultiplier",
+    "value": 3.0,
+    "data_offset": 4436590,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13739,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "ZoomButtonStep",
+    "value": 0.10000000149011612,
+    "data_offset": 4436594,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13740,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "BroadcastStaySeconds",
+    "value": 10.0,
+    "data_offset": 4436598,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13741,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "BroadcastScrollSeconds",
+    "value": 0.3499999940395355,
+    "data_offset": 4436602,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13742,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "WithdrawTipShakeOffsetX",
+    "value": 13.0,
+    "data_offset": 4436606,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13743,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "WithdrawTipShakeDuration",
+    "value": 1.25,
+    "data_offset": 4436610,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13749,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "WithdrawButtonBreathInterval",
+    "value": 15.0,
+    "data_offset": 4436614,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13750,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "WithdrawButtonBreathDuration",
+    "value": 10.0,
+    "data_offset": 4436618,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13751,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "WithdrawButtonBreathPulseDuration",
+    "value": 1.0,
+    "data_offset": 4436622,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13752,
+    "type_index": 3337,
+    "type": "UIArrowEscapeGamePanel",
+    "field": "WithdrawButtonBreathScale",
+    "value": 1.100000023841858,
+    "data_offset": 4436626,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13781,
+    "type_index": 3342,
+    "type": "UIEarnCashTipPanel",
+    "field": "FlyInDuration",
+    "value": 0.75,
+    "data_offset": 4436630,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13782,
+    "type_index": 3342,
+    "type": "UIEarnCashTipPanel",
+    "field": "FlyOutDuration",
+    "value": 0.44999998807907104,
+    "data_offset": 4436634,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13783,
+    "type_index": 3342,
+    "type": "UIEarnCashTipPanel",
+    "field": "FlyOffsetX",
+    "value": 1600.0,
+    "data_offset": 4436638,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13822,
+    "type_index": 3349,
+    "type": "UIForcedWithdrawGuide",
+    "field": "HolePadding",
+    "value": 0.0,
+    "data_offset": 4436642,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13828,
+    "type_index": 3347,
+    "type": "Step",
+    "field": "MainWithdraw",
+    "value": 0,
+    "data_offset": 4436646,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13829,
+    "type_index": 3347,
+    "type": "Step",
+    "field": "Tier500",
+    "value": 1,
+    "data_offset": 4436647,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13830,
+    "type_index": 3347,
+    "type": "Step",
+    "field": "WithdrawButton",
+    "value": 2,
+    "data_offset": 4436648,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 13897,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "DotSwitchInterval",
+    "value": 0.3499999940395355,
+    "data_offset": 4436649,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13898,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineDelay",
+    "value": 0.75,
+    "data_offset": 4436653,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13899,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineDuration",
+    "value": 3.0,
+    "data_offset": 4436657,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13900,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineFadeInDuration",
+    "value": 0.2199999988079071,
+    "data_offset": 4436661,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13901,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineFadeOutDuration",
+    "value": 0.44999998807907104,
+    "data_offset": 4436665,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13902,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineInterval",
+    "value": 1.649999976158142,
+    "data_offset": 4436669,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13903,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineIntensity",
+    "value": 0.8500000238418579,
+    "data_offset": 4436673,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13904,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineWidth",
+    "value": 0.18000000715255737,
+    "data_offset": 4436677,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13905,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineStartLocation",
+    "value": -0.3499999940395355,
+    "data_offset": 4436681,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13906,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "LogoShineEndLocation",
+    "value": 1.350000023841858,
+    "data_offset": 4436685,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13907,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "ProgressSmoothSpeed",
+    "value": 0.36000001430511475,
+    "data_offset": 4436689,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13908,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "ProgressCompleteSpeed",
+    "value": 1.2000000476837158,
+    "data_offset": 4436693,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 13909,
+    "type_index": 3361,
+    "type": "UILaunchLoadingPanel",
+    "field": "ProgressCompleteThreshold",
+    "value": 0.9990000128746033,
+    "data_offset": 4436697,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14011,
+    "type_index": 3378,
+    "type": "UISpecialBonusPanel",
+    "field": "HeadcountIncreaseMin",
+    "value": 230,
+    "data_offset": 4436701,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14012,
+    "type_index": 3378,
+    "type": "UISpecialBonusPanel",
+    "field": "HeadcountIncreaseMax",
+    "value": 500,
+    "data_offset": 4436703,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14029,
+    "type_index": 3380,
+    "type": "UIWithdrawGuide",
+    "field": "StepMainWithdraw",
+    "value": 0,
+    "data_offset": 4436705,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14049,
+    "type_index": 3384,
+    "type": "UIWithdrawTipPanel",
+    "field": "FlyInDuration",
+    "value": 0.6499999761581421,
+    "data_offset": 4436706,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14050,
+    "type_index": 3384,
+    "type": "UIWithdrawTipPanel",
+    "field": "FlyOutDuration",
+    "value": 0.44999998807907104,
+    "data_offset": 4436710,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14051,
+    "type_index": 3384,
+    "type": "UIWithdrawTipPanel",
+    "field": "FlyOffsetX",
+    "value": 1600.0,
+    "data_offset": 4436714,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14085,
+    "type_index": 3388,
+    "type": "UIWithdraw",
+    "field": "BroadcastMarqueeSpeed",
+    "value": 100.0,
+    "data_offset": 4436718,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14142,
+    "type_index": 3397,
+    "type": "EnterAccountPurpose",
+    "field": "EditAccount",
+    "value": 0,
+    "data_offset": 4436726,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14143,
+    "type_index": 3397,
+    "type": "EnterAccountPurpose",
+    "field": "StartWithdraw",
+    "value": 1,
+    "data_offset": 4436727,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14144,
+    "type_index": 3397,
+    "type": "EnterAccountPurpose",
+    "field": "ForceGuide",
+    "value": 2,
+    "data_offset": 4436728,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14161,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "ArrowPiecePoolKeyPrefix",
+    "value": "ArrowBoardView_ArrowPiece_",
+    "data_offset": 4436738,
+    "native_type_index": 32967
+  },
+  {
+    "field_index": 14162,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "ArrowPiecePoolReleaseCheckInterval",
+    "value": 30.0,
+    "data_offset": 4436765,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14163,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "ArrowPiecePoolUnusedExpireTime",
+    "value": 120.0,
+    "data_offset": 4436769,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14164,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "ArrowPiecePoolPreloadCount",
+    "value": 0,
+    "data_offset": 4436773,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14181,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "ClickDragThreshold",
+    "value": 24.0,
+    "data_offset": 4436774,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14182,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "ClickHitRadiusMultiplier",
+    "value": 0.18000000715255737,
+    "data_offset": 4436778,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14183,
+    "type_index": 3401,
+    "type": "ArrowBoardView",
+    "field": "MinClickHitRadius",
+    "value": 0.11999999731779099,
+    "data_offset": 4436782,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14201,
+    "type_index": 3402,
+    "type": "ArrowEscapeCameraController",
+    "field": "DragThreshold",
+    "value": 45.0,
+    "data_offset": 4436788,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14202,
+    "type_index": 3402,
+    "type": "ArrowEscapeCameraController",
+    "field": "CenterEpsilon",
+    "value": 0.019999999552965164,
+    "data_offset": 4436792,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14227,
+    "type_index": 3415,
+    "type": "ArrowPieceView",
+    "field": "LineSamplesPerSegment",
+    "value": 8,
+    "data_offset": 4436797,
+    "native_type_index": 29999
+  },
+  {
+    "field_index": 14228,
+    "type_index": 3415,
+    "type": "ArrowPieceView",
+    "field": "RoundedCornerRadiusFactor",
+    "value": 0.3799999952316284,
+    "data_offset": 4436798,
+    "native_type_index": 32580
+  },
+  {
+    "field_index": 14229,
+    "type_index": 3415,
+    "type": "ArrowPieceView",
+    "field": "RoundedCornerSamples",
+    "value": 6,
+    "data_offset": 4436802,
+    "native_type_index": 29999
+  }
+]

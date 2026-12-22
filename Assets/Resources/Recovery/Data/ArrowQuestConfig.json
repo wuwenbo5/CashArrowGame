@@ -1,0 +1,149 @@
+{
+  "file": "fe53809c97951ba428401cb98c56e7c2",
+  "path_id": 1,
+  "rows": [
+    {
+      "ID": 1,
+      "QuestType": 0,
+      "QuestCount": 0,
+      "Bonus": 150.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 2,
+      "QuestType": 1,
+      "QuestCount": 1,
+      "Bonus": 150.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 3,
+      "QuestType": 1,
+      "QuestCount": 3,
+      "Bonus": 175.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 4,
+      "QuestType": 1,
+      "QuestCount": 5,
+      "Bonus": 200.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 5,
+      "QuestType": 1,
+      "QuestCount": 10,
+      "Bonus": 250.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 6,
+      "QuestType": 1,
+      "QuestCount": 20,
+      "Bonus": 400.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 7,
+      "QuestType": 2,
+      "QuestCount": 3,
+      "Bonus": 150.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 8,
+      "QuestType": 2,
+      "QuestCount": 15,
+      "Bonus": 150.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 9,
+      "QuestType": 2,
+      "QuestCount": 30,
+      "Bonus": 250.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 10,
+      "QuestType": 2,
+      "QuestCount": 50,
+      "Bonus": 150.0,
+      "IsDaily": false
+    },
+    {
+      "ID": 11,
+      "QuestType": 1,
+      "QuestCount": 1,
+      "Bonus": 150.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 12,
+      "QuestType": 1,
+      "QuestCount": 3,
+      "Bonus": 150.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 13,
+      "QuestType": 1,
+      "QuestCount": 5,
+      "Bonus": 150.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 14,
+      "QuestType": 1,
+      "QuestCount": 10,
+      "Bonus": 175.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 15,
+      "QuestType": 1,
+      "QuestCount": 20,
+      "Bonus": 175.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 16,
+      "QuestType": 1,
+      "QuestCount": 30,
+      "Bonus": 175.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 17,
+      "QuestType": 1,
+      "QuestCount": 50,
+      "Bonus": 200.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 18,
+      "QuestType": 1,
+      "QuestCount": 80,
+      "Bonus": 200.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 19,
+      "QuestType": 1,
+      "QuestCount": 100,
+      "Bonus": 200.0,
+      "IsDaily": true
+    },
+    {
+      "ID": 20,
+      "QuestType": 1,
+      "QuestCount": 150,
+      "Bonus": 225.0,
+      "IsDaily": true
+    }
+  ],
+  "consumed": 452,
+  "total_bytes": 452,
+  "exact": true
+}

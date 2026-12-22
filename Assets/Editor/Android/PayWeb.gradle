@@ -1,0 +1,4 @@
+// Checkout native code (PayWebViewActivity) is self-contained Android framework code.
+// androidx.webkit:webkit:1.14 requires AGP 8.1.1 and 1.13 fails D8 on Unity 2022.3's AGP 7.4.2,
+// so the optional Payment Request enablement is called reflectively when present; without the
+// library Google Pay uses ArrowTrek's system-browser fallback and returns via deep link.

@@ -1,0 +1,105 @@
+{
+  "file": "e45a763770baf744aa1d65f364b06341",
+  "path_id": 1,
+  "rows": [
+    {
+      "LeveID": 1,
+      "EachArrowMoney": 5.0
+    },
+    {
+      "LeveID": 2,
+      "EachArrowMoney": 0.5000000074505806
+    },
+    {
+      "LeveID": 3,
+      "EachArrowMoney": 0.5000000074505806
+    },
+    {
+      "LeveID": 4,
+      "EachArrowMoney": 0.29999999329447746
+    },
+    {
+      "LeveID": 5,
+      "EachArrowMoney": 0.3999999910593033
+    },
+    {
+      "LeveID": 6,
+      "EachArrowMoney": 0.29999999329447746
+    },
+    {
+      "LeveID": 7,
+      "EachArrowMoney": 0.19999999552965164
+    },
+    {
+      "LeveID": 8,
+      "EachArrowMoney": 0.29999999329447746
+    },
+    {
+      "LeveID": 9,
+      "EachArrowMoney": 0.19999999552965164
+    },
+    {
+      "LeveID": 10,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 11,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 12,
+      "EachArrowMoney": 0.19999999552965164
+    },
+    {
+      "LeveID": 13,
+      "EachArrowMoney": 0.19999999552965164
+    },
+    {
+      "LeveID": 14,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 15,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 16,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 17,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 18,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 19,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 20,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 21,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 22,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 23,
+      "EachArrowMoney": 0.09999999776482582
+    },
+    {
+      "LeveID": 24,
+      "EachArrowMoney": 0.09999999776482582
+    }
+  ],
+  "consumed": 240,
+  "total_bytes": 240,
+  "exact": true
+}
